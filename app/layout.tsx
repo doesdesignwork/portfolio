@@ -309,9 +309,9 @@ export default function RootLayout({
         className={`${bodyFont.variable} ${headingFont.variable} antialiased`}
       >
         <SiteImageMotion />
-      {children}
-      <Analytics />
-    </body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
