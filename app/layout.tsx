@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Krub } from "next/font/google";
 import SiteImageMotion from "./SiteImageMotion";
@@ -308,8 +309,9 @@ export default function RootLayout({
         className={`${bodyFont.variable} ${headingFont.variable} antialiased`}
       >
         <SiteImageMotion />
-        {children}
-      </body>
+      {children}
+      <Analytics />
+    </body>
     </html>
   );
 }
