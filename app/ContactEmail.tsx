@@ -17,7 +17,7 @@ export default function ContactEmail() {
   }
 
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 20px", marginBlock: "24px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px", marginBlockStart: "12px" }}>
       <button type="button" onClick={copyEmail} style={{ font: "inherit", color: "inherit", background: "transparent", border: "1px solid currentColor", padding: "10px 14px", cursor: "pointer" }}>
         Copy email
       </button>

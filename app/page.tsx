@@ -512,16 +512,17 @@ export default function Home() {
             <span>Discuss a project</span>
             <small>Brand systems, campaigns, packaging and experience design</small>
           </a>
-          <a
-            href="mailto:g@doesdesignwork.com"
-            draggable={false}
-            data-contact-link
-            data-reveal="contact"
-            data-reveal-delay="2"
-          >
-            <span>Email me directly</span>
-            <small className={styles.contactEmailAddress}>g@doesdesignwork.com</small>
-          </a>
+          <div data-contact-tile data-reveal="contact" data-reveal-delay="2">
+            <a
+              href="mailto:g@doesdesignwork.com"
+              draggable={false}
+              data-contact-link
+            >
+              <span>Email me directly</span>
+              <small className={styles.contactEmailAddress}>g@doesdesignwork.com</small>
+            </a>
+            <ContactEmail />
+          </div>
           <a
             href="https://www.linkedin.com/in/gerard-teo-0b106429/"
             target="_blank"
@@ -534,7 +535,6 @@ export default function Home() {
             <small>Connect with me there</small>
           </a>
         </div>
-        <ContactEmail />
         <div className={`${styles.footerLine} brand-footer-line`}>
           <span>Gerard Teo</span>
           <span>Art Director / Senior Brand &amp; Experience Designer</span>
