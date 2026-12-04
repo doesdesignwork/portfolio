@@ -71,7 +71,7 @@ svg {
 
 /* Every case-study CTA uses the signal-orange field. Reverse all copy to paper white. */
 #case-study > section:last-child,
-#case-study > section:last-child :where(h1, h2, h3, p, a, span, strong, small) {
+#case-study > section:last-child :where(h1, h2, h3, p, span, strong, small) {
   color: #faf9f6 !important;
 }
 

@@ -224,7 +224,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className={`${styles.page} site-page site-page--project`}>
-      <a className={styles.skipLink} href="#case-study">Skip to case study</a>
+      <a className="skip-link" href="#case-study">Skip to case study</a>
 
       <header className={`${styles.header} brand-header`}>
         <Link
@@ -255,7 +255,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Link href="/#work">All work</Link>
       </aside>
 
-      <main id="case-study">
+      <main id="case-study" tabIndex={-1}>
         <nav className={`${styles.breadcrumb} brand-breadcrumb`} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>

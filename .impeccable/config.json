@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/work/healthhub-caregiver-ux/healthhub.module.css"
+        ],
+        "createdAt": "2026-12-04T13:12:00.394Z",
+        "reason": "Agent: the single flagged border highlights inline guidance inside the HealthHub prototype illustration."
+      }
+    ]
+  }
+}

@@ -158,7 +158,7 @@ export default function CvPage() {
   return (
     <div className={`${styles.page} site-page site-page--interior site-page--cv`}>
       <InteriorHeader />
-      <main className={`${styles.main} ${styles.cvMain} brand-main`}>
+      <main id="main-content" tabIndex={-1} className={`${styles.main} ${styles.cvMain} brand-main`}>
         <nav className={`${styles.breadcrumb} brand-breadcrumb`} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>

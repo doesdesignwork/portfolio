@@ -97,7 +97,6 @@ function ProjectLink({
     <Link
       className={`${styles.projectCard} ${className}`}
       href={`/work/${project.slug}/`}
-      aria-label={`View ${project.client} case study: ${project.title}`}
       data-reveal="case-study"
       data-reveal-delay={revealIndex}
       data-magnetic="true"
@@ -143,8 +142,8 @@ export default function Home() {
     <div className={`${styles.page} site-page site-page--home`}>
       <PortfolioMotion />
 
-      <a className={styles.skipLink} href="#work">
-        Skip to featured work
+      <a className="skip-link" href="#main-content">
+        Skip to main content
       </a>
 
       <header className={`${styles.header} brand-header`}>
@@ -176,7 +175,7 @@ export default function Home() {
         data-side-index
         data-active-section="top"
       >
-        <nav>
+        <nav aria-label="On this page">
           {sideSections.map(([id, label], index) => (
             <Link
               key={id}
@@ -191,7 +190,7 @@ export default function Home() {
         <p data-availability>
           <a
             href="mailto:g@doesdesignwork.com"
-            aria-label="Email Gerard about the right work"
+            aria-label="Available for the right work — email Gerard"
             data-availability-link
           >
             <span>Available for the </span>
@@ -202,7 +201,7 @@ export default function Home() {
         </p>
       </aside>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section id="top" className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroIdentity}>
             <p>Gerard Teo</p>
@@ -321,7 +320,6 @@ export default function Home() {
             <Link
               className="product-study-card"
               href="/work/healthhub-caregiver-ux/"
-              aria-label="View HealthHub medical literacy UX capstone case study"
               data-reveal="case-study"
               data-reveal-delay="1"
             >
@@ -449,7 +447,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="brand-capability-matrix" aria-label="Creative capabilities">
+          <div className="brand-capability-matrix" role="group" aria-label="Creative capabilities">
             {capabilityGroups.map((group) => (
               <section key={group.title}>
                 <h3>{group.title}</h3>
@@ -495,7 +493,6 @@ export default function Home() {
           <p>Roles, collaborations and selected projects</p>
           <h2>Got something that needs sorting out?</h2>
         </div>
-        <ContactEmail />
         <div className={`${styles.contactLinks} brand-contact-links`}>
           <a
             href="mailto:g@doesdesignwork.com?subject=Role%20opportunity"
@@ -515,15 +512,15 @@ export default function Home() {
             <span>Discuss a project</span>
             <small>Brand systems, campaigns, packaging and experience design</small>
           </a>
-          <Link
-            href="/cv/"
+          <a
+            href="mailto:g@doesdesignwork.com"
             data-contact-link
             data-reveal="contact"
             data-reveal-delay="2"
           >
-            <span>View my CV</span>
-            <small>Experience, skills and selected roles</small>
-          </Link>
+            <span>Email me directly</span>
+            <small>g@doesdesignwork.com</small>
+          </a>
           <a
             href="https://www.linkedin.com/in/gerard-teo-0b106429/"
             target="_blank"
@@ -536,6 +533,7 @@ export default function Home() {
             <small>Connect with me there</small>
           </a>
         </div>
+        <ContactEmail />
         <div className={`${styles.footerLine} brand-footer-line`}>
           <span>Gerard Teo</span>
           <span>Art Director / Senior Brand &amp; Experience Designer</span>

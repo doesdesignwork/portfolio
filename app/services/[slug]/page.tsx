@@ -96,7 +96,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <div className={`${styles.page} site-page site-page--interior site-page--service`}>
       <InteriorHeader />
-      <main className={`${styles.main} brand-main`}>
+      <main id="main-content" tabIndex={-1} className={`${styles.main} brand-main`}>
         <nav className={`${styles.breadcrumb} brand-breadcrumb`} aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span><span>Services</span>
         </nav>

@@ -16,6 +16,7 @@ type SourceAwareStyle = CSSProperties & {
 
 export function PortfolioImage({
   src,
+  alt,
   capToSource = true,
   style,
   ...props
@@ -34,6 +35,7 @@ export function PortfolioImage({
     <Image
       {...props}
       src={src}
+      alt={alt}
       width={width}
       height={height}
       unoptimized

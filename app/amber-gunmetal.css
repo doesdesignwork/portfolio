@@ -101,11 +101,7 @@ aside[data-side-index] :focus-visible {
 .site-page--home .brand-home-manifesto h2,
 .site-page--home .brand-home-manifesto > p:first-child,
 .site-page--home #about h2,
-.site-page--home #about .brand-capability-matrix h3,
-.site-page--home > footer [data-contact-link] > span,
-.site-page--home > footer [data-contact-link]:hover > span,
-.site-page--home > footer [data-contact-link]:focus-visible > span,
-.site-page--home > footer [class*="footerLine"] > a {
+.site-page--home #about .brand-capability-matrix h3 {
   color: var(--brand-signal-on-dark) !important;
 }
 

@@ -12,8 +12,13 @@
  */
 
 /* Dark sections inherit a local signal token where older rules still use it. */
-.site-page.site-page--home main .brand-home-manifesto {
+.site-page.site-page--home main .brand-home-manifesto,
+.site-page.site-page--home main #about {
   --brand-signal: var(--brand-signal-on-dark) !important;
+}
+
+.site-page.site-page--home main #about {
+  --brand-muted: var(--brand-muted-inverse);
 }
 
 /* Paper: violet signal. */
@@ -32,10 +37,6 @@
 .site-page.site-page--home main .brand-home-manifesto > p:first-child,
 .site-page.site-page--home main #about h2,
 .site-page.site-page--home main #about .brand-capability-matrix h3,
-.site-page.site-page--home > footer#contact .brand-contact-links [data-contact-link] > span,
-.site-page.site-page--home > footer#contact .brand-contact-links [data-contact-link]:hover > span,
-.site-page.site-page--home > footer#contact .brand-contact-links [data-contact-link]:focus-visible > span,
-.site-page.site-page--home > footer#contact [class*="footerLine"] > a,
 .site-page.site-page--project main article .brand-project-story h2,
 .site-page.site-page--project main article .brand-project-story h3,
 .site-page.site-page--project main article .brand-project-nav small,
@@ -44,6 +45,13 @@
 .site-page.site-page--cv .brand-cta > p,
 .site-page.site-page--healthhub > footer p {
   color: var(--brand-signal-on-dark) !important;
+}
+
+/* Bright paper maintains contrast against the violet contact panel. */
+.site-page.site-page--home > footer#contact [data-contact-link] > :is(span, small),
+.site-page.site-page--home > footer#contact [class*="footerLine"] > a {
+  color: var(--brand-paper-bright) !important;
+  opacity: 1;
 }
 
 /* Browser scroll motion must never leak into generated/printed documents. */

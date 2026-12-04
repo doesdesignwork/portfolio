@@ -153,7 +153,7 @@ export default function HealthHubCaregiverUxPage() {
     <div className={`${styles.page} site-page site-page--interior site-page--healthhub`}>
       <InteriorHeader />
 
-      <main className={styles.main}>
+      <main id="main-content" tabIndex={-1} className={styles.main}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>
@@ -289,7 +289,7 @@ export default function HealthHubCaregiverUxPage() {
               </span>
             </header>
 
-            <div className={styles.screenFlow} aria-label="Prototype interaction states based on the capstone Figma flow">
+            <div className={styles.screenFlow} role="group" aria-label="Prototype interaction states based on the capstone Figma flow">
               <div className={styles.screenStage}>
                 <span className={styles.screenLabel}>01 · Existing result</span>
                 <div className={styles.phone}>
@@ -341,7 +341,7 @@ export default function HealthHubCaregiverUxPage() {
                       Shows your average blood sugar level over the past 2–3 months. Used to
                       diagnose and monitor diabetes.
                     </p>
-                    <button type="button" tabIndex={-1}>Got it</button>
+                    <div className={styles.prototypeAction} aria-hidden="true">Got it</div>
                   </div>
                 </div>
               </div>

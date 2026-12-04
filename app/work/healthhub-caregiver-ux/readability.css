@@ -39,7 +39,7 @@
   [class*="labCardFocus"] > div > span,
   [class*="modal"] > span,
   [class*="modal"] p,
-  [class*="modal"] button,
+  [class*="prototypeAction"],
   [class*="roadmapGrid"] li,
   [class*="outcome"] > div:first-child > p,
   [class*="next"] small,

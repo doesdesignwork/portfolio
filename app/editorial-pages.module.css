@@ -509,7 +509,7 @@
 }
 
 .cvRole div > p:first-of-type {
-  color: color-mix(in srgb, var(--palette-ink) 58%, transparent);
+  color: var(--brand-muted);
   font-size: 14px;
 }
 

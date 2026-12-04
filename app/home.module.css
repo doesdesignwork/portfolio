@@ -25,22 +25,6 @@
   text-decoration: none;
 }
 
-.skipLink {
-  position: fixed;
-  z-index: 500;
-  top: -80px;
-  left: 16px;
-  padding: 12px 16px;
-  background: var(--signal);
-  color: white;
-  font-weight: 700;
-  transition: top 160ms ease;
-}
-
-.skipLink:focus {
-  top: 16px;
-}
-
 .header {
   position: fixed;
   z-index: 120;
@@ -802,6 +786,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  row-gap: 32px;
 }
 
 .contactLinks a:not(:first-child) {
@@ -812,6 +797,7 @@
 .contactLinks span {
   font-size: clamp(23px, 2vw, 34px);
   font-weight: 650;
+  line-height: 1.08;
 }
 
 .contactLinks small {
@@ -868,20 +854,22 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  .manifesto h2,
-  .sectionHeader,
-  .projectCard,
-  .archiveHeader,
-  .archiveItem,
-  .aboutTitle,
-  .aboutStory,
-  .capabilities,
-  .process header,
-  .process li {
-    animation: viewReveal linear both;
-    animation-timeline: view();
-    animation-range: entry 5% cover 32%;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .manifesto h2,
+    .sectionHeader,
+    .projectCard,
+    .archiveHeader,
+    .archiveItem,
+    .aboutTitle,
+    .aboutStory,
+    .capabilities,
+    .process header,
+    .process li {
+      animation: viewReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
   }
 }
 

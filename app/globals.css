@@ -171,18 +171,23 @@ img { max-width: 100%; }
 .skip-link {
   position: fixed;
   z-index: 1000;
-  top: -80px;
+  top: 12px;
   left: 12px;
   padding: 12px 15px;
-  background: var(--signal);
-  color: var(--signal-contrast);
-  font-size: 14px;
+  background: var(--brand-paper-bright, #faf9f6);
+  color: var(--brand-ink, #252a2e);
+  font-size: 16px;
   font-weight: 650;
-  transition: top .16s ease;
 }
 
-.skip-link:focus,
-.skip-link:focus-visible { top: 12px; }
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.skip-link:focus {
+  outline: 2px solid var(--brand-signal, #5a4fcf);
+  outline-offset: 2px;
+}
 
 .site-header {
   --paper: var(--palette-ivory);
