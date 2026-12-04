@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
+import ContactEmail from "./ContactEmail";
 import { projects, type Project } from "./data/projects";
 import styles from "./home.module.css";
 import "./numberless-layout.css";
@@ -494,6 +495,7 @@ export default function Home() {
           <p>Roles, collaborations and selected projects</p>
           <h2>Got something that needs sorting out?</h2>
         </div>
+        <ContactEmail />
         <div className={`${styles.contactLinks} brand-contact-links`}>
           <a
             href="mailto:g@doesdesignwork.com?subject=Role%20opportunity"
