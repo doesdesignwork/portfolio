@@ -805,6 +805,10 @@
   opacity: 0.62;
 }
 
+.contactEmailAddress {
+  user-select: all;
+}
+
 .contactLinks a:hover span,
 .contactLinks a:focus-visible span {
   text-decoration: underline;

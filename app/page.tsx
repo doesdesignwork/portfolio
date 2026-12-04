@@ -514,12 +514,13 @@ export default function Home() {
           </a>
           <a
             href="mailto:g@doesdesignwork.com"
+            draggable={false}
             data-contact-link
             data-reveal="contact"
             data-reveal-delay="2"
           >
             <span>Email me directly</span>
-            <small>g@doesdesignwork.com</small>
+            <small className={styles.contactEmailAddress}>g@doesdesignwork.com</small>
           </a>
           <a
             href="https://www.linkedin.com/in/gerard-teo-0b106429/"
