@@ -143,12 +143,19 @@ export default function PortfolioMotion() {
           });
         },
         {
-          threshold: 0.14,
-          rootMargin: "0px 0px -8% 0px",
+          threshold: 0.04,
+          rootMargin: "0px 0px -2% 0px",
         },
       );
 
-      revealItems.forEach((item) => revealObserver?.observe(item));
+      revealItems.forEach((item) => {
+        const bounds = item.getBoundingClientRect();
+        if (bounds.top < window.innerHeight * 0.96 && bounds.bottom > 0) {
+          item.classList.add("is-visible");
+        } else {
+          revealObserver?.observe(item);
+        }
+      });
     }
 
     const cleanups: Array<() => void> = [];

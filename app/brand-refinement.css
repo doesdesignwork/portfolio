@@ -16,7 +16,7 @@
 /* Proof belongs close to the proposition, not repeated in the Experience section. */
 .site-page--home .brand-hero-proof {
   width: 100%;
-  margin: clamp(56px, 7vw, 104px) 0 0;
+  margin: clamp(36px, 4.5vw, 64px) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -26,7 +26,7 @@
 
 .site-page--home .brand-hero-proof > div {
   min-width: 0;
-  padding: clamp(24px, 2.8vw, 42px) clamp(22px, 3vw, 48px);
+  padding: clamp(18px, 2.2vw, 30px) clamp(22px, 3vw, 48px);
   display: grid;
   grid-template-columns: minmax(108px, max-content) minmax(0, 1fr);
   gap: clamp(18px, 2.2vw, 36px);

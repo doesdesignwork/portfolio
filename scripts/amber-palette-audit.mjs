@@ -40,6 +40,7 @@ const expected = {
   ink: "rgb(37, 42, 46)",
   violet: "rgb(90, 79, 207)",
   lime: "rgb(196, 207, 79)",
+  paperBright: "rgb(250, 249, 246)",
 };
 
 const browser = await chromium.launch({ headless: true });
@@ -147,8 +148,8 @@ for (const route of routes) {
           );
           checkColour(
             'footer [data-contact-link] > span',
-            expectedColours.lime,
-            "gunmetal footer accent",
+            expectedColours.paperBright,
+            "violet footer bright-paper accent",
           );
         }
 

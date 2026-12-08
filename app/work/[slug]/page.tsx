@@ -235,8 +235,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Image
             src="/assets/g-image.webp"
             alt=""
-            width={640}
-            height={640}
+            width={48}
+            height={48}
             sizes="48px"
             priority
           />

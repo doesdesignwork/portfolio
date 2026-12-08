@@ -109,12 +109,23 @@ export default function SiteImageMotion() {
         );
         const eased = easeOutCubic(progress);
 
+        // Above-the-fold H1s should stay crisp and settled on initial load.
+        if (heading.tagName === "H1" && window.scrollY < 40 && bounds.top < viewportHeight * 0.78) {
+          heading.style.setProperty("--scroll-heading-y", "0px");
+          heading.style.setProperty("--scroll-heading-tilt", "0deg");
+          heading.style.setProperty("--scroll-heading-scale", "1");
+          heading.style.setProperty("--scroll-heading-opacity", "1");
+          return;
+        }
+
         // Kinetic scale is the hero of the motion. Keep positional drift neutral-to-upward
         // so transformed display type can never invade the content block below it.
         const y = roundToDevicePixel(-4 * eased);
         const tilt = (1 - eased) * 1.25;
         const scale = kineticHeadingScale(progress);
-        const opacity = 0.28 + eased * 0.72;
+        // Reach full opacity quickly once inside the reading viewport so headings never look washed out.
+        const opacityProgress = easeOutCubic(clamp(progress * 2.4, 0, 1));
+        const opacity = 0.76 + opacityProgress * 0.24;
 
         heading.style.setProperty("--scroll-heading-y", `${y}px`);
         heading.style.setProperty("--scroll-heading-tilt", `${tilt.toFixed(3)}deg`);
@@ -167,10 +178,27 @@ export default function SiteImageMotion() {
       headings.add(heading);
       heading.dataset.scrollHeadingMotion = "true";
       heading.dataset.scrollHeadingKinetic = "scale";
-      heading.style.setProperty("--scroll-heading-y", "0px");
-      heading.style.setProperty("--scroll-heading-tilt", "1.25deg");
-      heading.style.setProperty("--scroll-heading-scale", "0.9");
-      heading.style.setProperty("--scroll-heading-opacity", "0.28");
+
+      const bounds = heading.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const inViewport = bounds.top < viewportHeight * 1.18 && bounds.bottom > -viewportHeight * 0.18;
+
+      if (inViewport) {
+        activeHeadings.add(heading);
+        heading.dataset.scrollHeadingActive = "true";
+      }
+
+      if (heading.tagName === "H1" && window.scrollY < 40 && bounds.top < viewportHeight * 0.78) {
+        heading.style.setProperty("--scroll-heading-y", "0px");
+        heading.style.setProperty("--scroll-heading-tilt", "0deg");
+        heading.style.setProperty("--scroll-heading-scale", "1");
+        heading.style.setProperty("--scroll-heading-opacity", "1");
+      } else {
+        heading.style.setProperty("--scroll-heading-y", "0px");
+        heading.style.setProperty("--scroll-heading-tilt", "1.25deg");
+        heading.style.setProperty("--scroll-heading-scale", "0.9");
+        heading.style.setProperty("--scroll-heading-opacity", "0.76");
+      }
 
       const textAlign = window.getComputedStyle(heading).textAlign;
       heading.style.transformOrigin = textAlign === "right" ? "100% 62%" : textAlign === "center" ? "50% 62%" : "0 62%";

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InteriorHeader } from "@/app/components/interior-header";
+import { PortfolioImage } from "@/app/components/portfolio-image";
 import { siteUrl } from "@/lib/site";
 import styles from "./healthhub.module.css";
 
 export const metadata: Metadata = {
-  title: "HealthHub Medical Literacy UX Capstone | Gerard Teo",
+  title: "HealthHub Medical Literacy UX Capstone",
   description:
     "An NTU PaCE UX and product capstone exploring how plain-language explanations inside HealthHub-style lab results could reduce the need to leave the app and search for medical terminology.",
   keywords: [
@@ -23,9 +24,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: "/work/healthhub-caregiver-ux/",
-    title: "HealthHub Medical Literacy UX Capstone | Gerard Teo",
+    title: "HealthHub Medical Literacy UX Capstone - Gerard Teo",
     description:
       "Research, prioritisation, prototype and Maze validation for an NTU PaCE healthcare UX capstone focused on understanding lab results in context.",
+    images: [
+      {
+        url: "/assets/healthhub-inline-explanation.webp",
+        width: 267,
+        height: 582,
+        alt: "HealthHub capstone prototype showing an inline plain-language explanation modal for HbA1c",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HealthHub Medical Literacy UX Capstone - Gerard Teo",
+    description:
+      "Research, prioritisation, prototype and Maze validation for an NTU PaCE healthcare UX capstone focused on understanding lab results in context.",
+    images: ["/assets/healthhub-inline-explanation.webp"],
   },
 };
 
@@ -289,78 +305,51 @@ export default function HealthHubCaregiverUxPage() {
               </span>
             </header>
 
-            <div className={styles.screenFlow} role="group" aria-label="Prototype interaction states based on the capstone Figma flow">
-              <div className={styles.screenStage}>
+            <div className={styles.screenFlow} role="group" aria-label="Capstone prototype screens showing the existing result, discoverability cue and inline explanation">
+              <figure className={styles.screenStage}>
                 <span className={styles.screenLabel}>01 · Existing result</span>
-                <div className={styles.phone}>
-                  <div className={styles.phoneStatus}><b>11:00</b><span>5G</span></div>
-                  <div className={styles.phoneHeader}>Lab Report Details</div>
-                  <div className={styles.patientBar}><span>Care recipient</span><b>Family profile</b></div>
-                  <div className={styles.reportTitle}>Endocrine function</div>
-                  <div className={styles.resultCard}>
-                    <span>Hb A1c</span>
-                    <small>Results</small>
-                    <strong>5.3 (%)</strong>
-                  </div>
-                  <div className={styles.pdfBar}>Download PDF</div>
+                <div className={styles.screenFrame}>
+                  <PortfolioImage
+                    src="/assets/healthhub-existing-result.webp"
+                    alt="Existing HealthHub Lab Report Details screen displaying Hb A1c 5.3 percent with no explanation of the medical term"
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                    capToSource
+                  />
                 </div>
-              </div>
+                <figcaption className={styles.screenCaption}>
+                  Clinical shorthand such as HbA1c appears on screen without plain-language context, pushing caregivers out to external search.
+                </figcaption>
+              </figure>
 
-              <div className={styles.screenStage}>
+              <figure className={styles.screenStage}>
                 <span className={styles.screenLabel}>02 · Discoverability cue</span>
-                <div className={styles.phone}>
-                  <div className={styles.phoneStatus}><b>11:00</b><span>5G</span></div>
-                  <div className={styles.brandMini}>HealthHub</div>
-                  <div className={styles.healthTitle}>Health Reports</div>
-                  <div className={styles.guidance}>Did you know? Tap dotted underlined terms to see their definitions.</div>
-                  <div className={styles.filterBar}>Search reports, doctors, or conditions…</div>
-                  <div className={styles.labCard}>
-                    <div><u>Total Cholesterol</u><span>Normal</span></div>
-                    <strong>5.2 mmol/L</strong>
-                    <small>Normal range &lt; 5.2 mmol/L</small>
-                  </div>
-                  <div className={styles.labCard}>
-                    <div><u>HbA1c</u><span>Normal</span></div>
-                    <strong>5.3%</strong>
-                    <small>Tap the term for a plain-language explanation.</small>
-                  </div>
+                <div className={styles.screenFrame}>
+                  <PortfolioImage
+                    src="/assets/healthhub-report-discoverability.webp"
+                    alt="Capstone prototype of HealthHub Health Reports introducing a Did you know banner and dotted underlined tappable clinical terms"
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                    capToSource
+                  />
                 </div>
-              </div>
+                <figcaption className={styles.screenCaption}>
+                  Dotted underlines and a brief onboarding prompt signal which terms and units can be tapped inside the report list.
+                </figcaption>
+              </figure>
 
-              <div className={styles.screenStage}>
+              <figure className={styles.screenStage}>
                 <span className={styles.screenLabel}>03 · Inline explanation</span>
-                <div className={`${styles.phone} ${styles.phoneDimmed}`}>
-                  <div className={styles.phoneStatus}><b>11:00</b><span>5G</span></div>
-                  <div className={styles.brandMini}>HealthHub</div>
-                  <div className={styles.healthTitle}>Health Reports</div>
-                  <div className={styles.labCardMuted} />
-                  <div className={styles.modal}>
-                    <span>Lab Test</span>
-                    <h3>HbA1c</h3>
-                    <p>
-                      Shows your average blood sugar level over the past 2–3 months. Used to
-                      diagnose and monitor diabetes.
-                    </p>
-                    <div className={styles.prototypeAction} aria-hidden="true">Got it</div>
-                  </div>
+                <div className={styles.screenFrame}>
+                  <PortfolioImage
+                    src="/assets/healthhub-inline-explanation.webp"
+                    alt="Capstone prototype showing an inline plain-language modal defining HbA1c over the lab report without leaving the app"
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                    capToSource
+                  />
                 </div>
-              </div>
-
-              <div className={styles.screenStage}>
-                <span className={styles.screenLabel}>04 · Continue in context</span>
-                <div className={styles.phone}>
-                  <div className={styles.phoneStatus}><b>11:00</b><span>5G</span></div>
-                  <div className={styles.brandMini}>HealthHub</div>
-                  <div className={styles.healthTitle}>Health Reports</div>
-                  <div className={styles.contextBanner}>Explanation closed · lab result still in view</div>
-                  <div className={styles.labCardFocus}>
-                    <div><u>HbA1c</u><span>Normal</span></div>
-                    <strong>5.3%</strong>
-                    <small>The user can continue without reconstructing the task after a browser search.</small>
-                  </div>
-                  <div className={styles.nextAction}>Review another result →</div>
-                </div>
-              </div>
+                <figcaption className={styles.screenCaption}>
+                  Tapping a term opens a plain-language definition over the report so the user keeps their place and never leaves the app.
+                </figcaption>
+              </figure>
             </div>
 
             <p className={styles.governanceNote}>
