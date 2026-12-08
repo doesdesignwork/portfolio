@@ -102,6 +102,31 @@
   padding-right: 0 !important;
 }
 
+/* Switch contact matrix to 2 columns below 1280px so the email column never crowds dividers. */
+@media (max-width: 1279px) {
+  .site-page--home [class*="contactLinks"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(120px, auto) !important;
+  }
+
+  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]) {
+    min-height: 120px !important;
+  }
+
+  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]):nth-child(2) {
+    padding-right: 0 !important;
+  }
+
+  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]):nth-child(3) {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+
+  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]):nth-child(n + 3) {
+    border-top: 1px solid rgba(250, 249, 246, 0.44) !important;
+  }
+}
+
 /* Stack the biography and the metrics before the desktop columns become tight. */
 @media (max-width: 1180px) {
   .site-page--home #about .brand-about-story {
@@ -213,25 +238,6 @@
 
   .site-page--home #about dt {
     font-size: clamp(42px, 6.5vw, 58px) !important;
-  }
-
-  /* Give each contact action room for its label and description. */
-  .site-page--home [class*="contactLinks"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(120px, auto) !important;
-  }
-
-  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]) {
-    min-height: 120px !important;
-  }
-
-  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]):nth-child(3) {
-    padding-left: 0 !important;
-    border-left: 0 !important;
-  }
-
-  .site-page--home [class*="contactLinks"] > :is(a, [data-contact-tile]):nth-child(n + 3) {
-    border-top: 1px solid rgba(250, 249, 246, 0.44) !important;
   }
 
   .site-page--home [class*="footerLine"] {
