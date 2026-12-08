@@ -158,63 +158,9 @@
    The first three stages are real Figma evidence; remove the synthetic fourth.
    -------------------------------------------------------------------------- */
 
-.site-page--healthhub [class*="screenFlow"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: clamp(24px, 3vw, 44px) !important;
-  align-items: start !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(4) {
-  display: none !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(-n + 3) [class*="phone"] {
-  width: 100% !important;
-  min-height: 0 !important;
-  aspect-ratio: 267 / 582 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 1px solid var(--brand-line-strong) !important;
-  border-radius: 18px !important;
-  background-color: #ffffff !important;
-  background-repeat: no-repeat !important;
-  background-position: center top !important;
-  background-size: 100% 100% !important;
-  box-shadow: 0 24px 60px rgba(37, 42, 46, 0.12) !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(1) [class*="phone"] {
-  background-image: url("/assets/healthhub-existing-result.webp") !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(2) [class*="phone"] {
-  background-image: url("/assets/healthhub-report-discoverability.webp") !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(3) [class*="phone"] {
-  background-image: url("/assets/healthhub-inline-explanation.webp") !important;
-}
-
-.site-page--healthhub [class*="screenStage"]:nth-child(-n + 3) [class*="phone"]::before,
-.site-page--healthhub [class*="screenStage"]:nth-child(-n + 3) [class*="phone"]::after,
-.site-page--healthhub [class*="screenStage"]:nth-child(-n + 3) [class*="phone"] > * {
-  display: none !important;
-}
-
-.site-page--healthhub [class*="screenLabel"] {
-  min-height: 0 !important;
-  margin-bottom: 14px !important;
-  line-height: 1.4 !important;
-}
-
 @media (max-width: 900px) {
   .site-page--healthhub [class*="screenFlow"] {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 42px !important;
-  }
-
-  .site-page--healthhub [class*="screenStage"]:nth-child(-n + 3) {
-    width: min(100%, 420px) !important;
-    margin-inline: auto !important;
   }
 }

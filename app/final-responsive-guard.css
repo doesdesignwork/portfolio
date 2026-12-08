@@ -373,6 +373,29 @@
   opacity: 1 !important;
 }
 
+/* Keep top and bottom archive previews clear of the sticky header and adjacent sections. */
+.site-page--home #archive a[class*="archiveItem"]:nth-child(-n + 2) [class*="archivePreview"] {
+  top: 10px !important;
+  bottom: auto !important;
+  transform: translateY(0) scale(0.97) !important;
+}
+
+.site-page--home #archive a[class*="archiveItem"]:nth-child(-n + 2):hover [class*="archivePreview"],
+.site-page--home #archive a[class*="archiveItem"]:nth-child(-n + 2):focus-visible [class*="archivePreview"] {
+  transform: translateY(0) scale(1) !important;
+}
+
+.site-page--home #archive a[class*="archiveItem"]:nth-last-child(-n + 2) [class*="archivePreview"] {
+  top: auto !important;
+  bottom: 10px !important;
+  transform: translateY(0) scale(0.97) !important;
+}
+
+.site-page--home #archive a[class*="archiveItem"]:nth-last-child(-n + 2):hover [class*="archivePreview"],
+.site-page--home #archive a[class*="archiveItem"]:nth-last-child(-n + 2):focus-visible [class*="archivePreview"] {
+  transform: translateY(0) scale(1) !important;
+}
+
 /* Floating previews are a desktop pointer interaction only. */
 @media (max-width: 1099px), (hover: none), (pointer: coarse) {
   .site-page--home #archive a[class*="archiveItem"] [class*="archivePreview"] {

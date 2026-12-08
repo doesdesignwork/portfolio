@@ -109,8 +109,17 @@ aside[data-side-index] :focus-visible {
   border-color: var(--brand-signal-on-dark) !important;
 }
 
-/* Homepage actions on paper use violet. */
-.site-page--home [class*="heroActions"] a,
+/* Homepage actions on paper: primary violet, quiet secondary link. */
+.site-page--home [class*="heroActions"] a:first-child {
+  border-color: var(--brand-signal) !important;
+  color: var(--brand-signal) !important;
+}
+
+.site-page--home [class*="heroActions"] a:not(:first-child) {
+  border-color: var(--brand-line-strong) !important;
+  color: var(--brand-ink) !important;
+}
+
 .site-page--home [class*="heroActions"] a:hover,
 .site-page--home [class*="heroActions"] a:focus-visible {
   border-color: var(--brand-signal) !important;

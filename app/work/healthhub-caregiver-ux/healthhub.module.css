@@ -453,26 +453,59 @@
 }
 
 .screenFlow {
-  margin-top: clamp(68px, 8vw, 118px);
+  margin-top: clamp(60px, 7vw, 100px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 30px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
   align-items: start;
 }
 
 .screenStage {
   min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .screenLabel {
   display: block;
-  min-height: 46px;
+  width: 100%;
+  max-width: 267px;
+  min-height: 0;
   margin-bottom: 14px;
   color: var(--brand-muted);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 750;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.screenFrame {
+  width: 100%;
+  max-width: 267px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px var(--brand-line-strong),
+    0 24px 60px rgba(37, 42, 46, 0.12);
+}
+
+.screenFrame img {
+  display: block;
+  width: 100%;
+  max-width: 267px !important;
+  height: auto;
+}
+
+.screenCaption {
+  width: 100%;
+  max-width: 267px;
+  margin-top: 16px;
+  color: var(--brand-muted);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .phone {
@@ -1081,8 +1114,8 @@
   }
 
   .screenFlow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 42px 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
   }
 
   .phone {

@@ -155,8 +155,8 @@ export default function Home() {
           <Image
             src="/assets/g-image.webp"
             alt=""
-            width={640}
-            height={640}
+            width={48}
+            height={48}
             sizes="48px"
             priority
           />
@@ -225,8 +225,8 @@ export default function Home() {
                 products, campaigns and experiences that hold together in the real world.
               </p>
               <div className={styles.heroActions}>
-                <Link href="#work">View Work</Link>
-                <Link href="/cv/">View my CV</Link>
+                <Link href="#work">View Work ↓</Link>
+                <Link href="#contact">Start a conversation →</Link>
               </div>
             </div>
           </div>
@@ -332,22 +332,38 @@ export default function Home() {
                     responses, 10 interviews and first-round Maze usability testing.
                   </span>
                 </span>
-                <span className="product-study-flow" aria-hidden="true">
-                  <span className="product-flow-step">
-                    <b>01</b>
-                    <span>Lab result</span>
+                <span className="product-study-showcase">
+                  <span className="product-study-screen" data-no-scroll-motion="true">
+                    <Image
+                      src="/assets/healthhub-inline-explanation.webp"
+                      alt="HealthHub capstone prototype showing an inline plain-language explanation modal for HbA1c over the lab report"
+                      width={267}
+                      height={582}
+                      sizes="240px"
+                      unoptimized
+                      data-sharp-image="true"
+                      data-quality-image="true"
+                      data-source-width={267}
+                      data-source-height={582}
+                    />
                   </span>
-                  <span className="product-flow-step">
-                    <b>02</b>
-                    <span>Unfamiliar term</span>
-                  </span>
-                  <span className="product-flow-step">
-                    <b>03</b>
-                    <span>Tap for plain language</span>
-                  </span>
-                  <span className="product-flow-step">
-                    <b>04</b>
-                    <span>Stay in the app</span>
+                  <span className="product-study-flow" aria-hidden="true">
+                    <span className="product-flow-step">
+                      <b>01</b>
+                      <span>Lab result</span>
+                    </span>
+                    <span className="product-flow-step">
+                      <b>02</b>
+                      <span>Unfamiliar term</span>
+                    </span>
+                    <span className="product-flow-step">
+                      <b>03</b>
+                      <span>Tap for plain language</span>
+                    </span>
+                    <span className="product-flow-step">
+                      <b>04</b>
+                      <span>Stay in the app</span>
+                    </span>
                   </span>
                 </span>
               </span>
@@ -535,6 +551,14 @@ export default function Home() {
             <small>Connect with me there</small>
           </a>
         </div>
+        <nav className={styles.footerServices} aria-label="Singapore design services">
+          <span>Services</span>
+          <div>
+            <Link href="/services/brand-identity-design-singapore/">Brand identity ↗</Link>
+            <Link href="/services/experiential-exhibition-design-singapore/">Experiential &amp; exhibitions ↗</Link>
+            <Link href="/services/packaging-product-design-singapore/">Packaging &amp; product visuals ↗</Link>
+          </div>
+        </nav>
         <div className={`${styles.footerLine} brand-footer-line`}>
           <span>Gerard Teo</span>
           <span>Art Director / Senior Brand &amp; Experience Designer</span>

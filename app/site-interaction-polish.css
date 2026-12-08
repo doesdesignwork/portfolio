@@ -11,19 +11,19 @@
 
 .brand-header,
 .interior-header {
-  background: rgba(250, 249, 246, 0.76) !important;
+  background: rgba(250, 249, 246, 0.88) !important;
   color: var(--brand-ink) !important;
-  border-bottom-color: rgba(21, 21, 21, 0.11) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.48) contrast(1.02) !important;
-  backdrop-filter: blur(24px) saturate(1.48) contrast(1.02) !important;
+  border-bottom-color: rgba(37, 42, 46, 0.13) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.42) contrast(1.02) !important;
+  backdrop-filter: blur(24px) saturate(1.42) contrast(1.02) !important;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.58) inset,
-    0 10px 34px rgba(21, 21, 21, 0.065) !important;
+    0 1px 0 rgba(255, 255, 255, 0.68) inset,
+    0 10px 34px rgba(21, 21, 21, 0.07) !important;
 }
 
 .brand-header nav a,
 .interior-header nav a {
-  color: rgba(21, 21, 21, 0.64) !important;
+  color: rgba(37, 42, 46, 0.78) !important;
 }
 
 .brand-header nav a:hover,
@@ -81,14 +81,15 @@ aside[data-side-index] [data-availability]::before {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
+    animation: none !important;
   }
 
   aside[data-side-index] [data-availability-link] {
     position: relative;
     isolation: isolate;
     width: 100%;
-    min-height: 96px;
-    padding: 9px 0 6px;
+    min-height: 112px;
+    padding: 12px 4px 24px 6px;
     display: block;
     overflow: visible;
     color: var(--brand-muted) !important;
@@ -110,21 +111,21 @@ aside[data-side-index] [data-availability]::before {
     content: "";
     position: absolute;
     z-index: -2;
-    left: -14px;
-    bottom: -14px;
-    width: 204px;
-    height: 142px;
+    left: -10px;
+    top: -12px;
+    bottom: -8px;
+    width: 170px;
     background:
       radial-gradient(circle at 22% 78%, rgba(90, 79, 207, 0.58), transparent 34%),
       linear-gradient(145deg, #2f3439 0%, var(--brand-ink) 58%, #1d2124 100%);
     border: 1px solid rgba(90, 79, 207, 0.34);
-    border-radius: 58% 42% 54% 46% / 46% 60% 40% 54%;
+    border-radius: 34% 58% 50% 44% / 36% 52% 48% 58%;
     box-shadow:
       0 20px 48px rgba(37, 42, 46, 0.22),
       inset 0 0 0 1px rgba(250, 249, 246, 0.025);
-    opacity: 0.9;
-    transform: translate3d(-58px, 42px, 0) scale(0.12);
-    transform-origin: 18% 82%;
+    opacity: 0.92;
+    transform: translate3d(-4px, 4px, 0) scale(0.13);
+    transform-origin: 12% 88%;
     transition:
       transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
       opacity 360ms ease,
@@ -137,15 +138,15 @@ aside[data-side-index] [data-availability]::before {
     content: "";
     position: absolute;
     z-index: -1;
-    left: -5px;
-    bottom: 3px;
-    width: 13px;
-    height: 13px;
+    left: 2px;
+    bottom: 2px;
+    width: 11px;
+    height: 11px;
     border-radius: 999px;
     background: var(--brand-signal);
     box-shadow: 0 0 0 0 rgba(90, 79, 207, 0.18);
-    opacity: 0.82;
-    transform: scale(0.72);
+    opacity: 0.88;
+    transform: scale(0.84);
     transition:
       left 720ms cubic-bezier(0.16, 1, 0.3, 1),
       bottom 720ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -177,8 +178,8 @@ aside[data-side-index] [data-availability]::before {
 
   aside[data-side-index] [data-availability-link] > i {
     position: absolute;
-    right: -76px;
-    bottom: 9px;
+    right: -44px;
+    bottom: 12px;
     width: 34px;
     height: 34px;
     display: grid;
@@ -189,7 +190,7 @@ aside[data-side-index] [data-availability]::before {
     color: var(--brand-signal-on-dark);
     font-style: normal;
     opacity: 0;
-    transform: translate3d(-18px, 8px, 0) scale(0.5) rotate(-28deg);
+    transform: translate3d(-14px, 6px, 0) scale(0.5) rotate(-28deg);
     transition:
       opacity 300ms ease 80ms,
       transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
@@ -223,10 +224,10 @@ aside[data-side-index] [data-availability]::before {
 
   aside[data-side-index] [data-availability-link]:hover::after,
   aside[data-side-index] [data-availability-link]:focus-visible::after {
-    left: 126px;
-    bottom: 99px;
+    left: 112px;
+    bottom: 98px;
     opacity: 1;
-    transform: scale(1.18);
+    transform: scale(1.14);
     box-shadow:
       0 0 0 7px rgba(90, 79, 207, 0.12),
       0 0 26px rgba(90, 79, 207, 0.48);
