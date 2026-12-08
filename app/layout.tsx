@@ -272,6 +272,8 @@ const structuredData = {
   ],
 };
 
+const isVercelDeployment = process.env.VERCEL === "1";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -310,7 +312,7 @@ export default function RootLayout({
       >
         <SiteImageMotion />
         {children}
-        <Analytics />
+        {isVercelDeployment && <Analytics />}
       </body>
     </html>
   );
