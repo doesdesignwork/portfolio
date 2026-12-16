@@ -21,7 +21,7 @@ export default function PortfolioMotion() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const revealItems = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
+      document.querySelectorAll<HTMLElement>(".site-page--home :is([data-reveal],main>section>header,#archive>div>a,#about>div:first-child,#about section,.brand-home-manifesto>*,#top>dl>div)"),
     );
     const sideIndex = document.querySelector<HTMLElement>("[data-side-index]");
     const sectionLinks = Array.from(
@@ -136,15 +136,27 @@ export default function PortfolioMotion() {
     if (!reduceMotion.matches) {
       revealObserver = new IntersectionObserver(
         (entries) => {
+          let order = 0;
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("is-visible");
+            const el = entry.target as HTMLElement;
+            el.classList.remove("ddw-wait");
+            if (el.getBoundingClientRect().top > innerHeight*.28 && !el.matches(":focus-within")) {
+              const rise = innerWidth < 700 ? 40 : 60;
+              const motion = el.animate([
+                {opacity:0,translate:`0 ${rise}px`},
+                {opacity:.18,translate:`0 ${rise*.55}px`,offset:.25},
+                {opacity:1,translate:"0 0"}
+              ],{duration:1250,delay:Math.min(order++,3)*110,easing:"cubic-bezier(.22,.55,.3,1)",fill:"backwards"});
+              el.addEventListener("focusin",()=>motion.finish(),{once:true});
+            }
             revealObserver?.unobserve(entry.target);
           });
         },
         {
-          threshold: 0.04,
-          rootMargin: "0px 0px -2% 0px",
+          threshold: 0,
+          rootMargin: `0px 0px -${Math.round(innerHeight*.12)}px 0px`,
         },
       );
 
@@ -153,12 +165,53 @@ export default function PortfolioMotion() {
         if (bounds.top < window.innerHeight * 0.96 && bounds.bottom > 0) {
           item.classList.add("is-visible");
         } else {
+          item.classList.add("ddw-wait");
           revealObserver?.observe(item);
         }
       });
     }
 
     const cleanups: Array<() => void> = [];
+
+    const menu = document.querySelector<HTMLElement>(".site-page--home aside.tab");
+    const toggle = menu?.querySelector("button");
+    const panel = menu?.querySelector<HTMLElement>("#index");
+    if (menu && toggle && panel) {
+      const controller = new AbortController();
+      const options = {signal:controller.signal};
+      let timer: number | undefined;
+      let hover = false;
+      const show = (open:boolean, byHover=false) => {
+        window.clearTimeout(timer);
+        hover = open && byHover;
+        menu.classList.toggle("open",open);
+        panel.inert = !open;
+        toggle.setAttribute("aria-expanded",String(open));
+        toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+      };
+      menu.addEventListener("pointerenter",e=>{
+        if(e.pointerType!=="mouse")return;
+        window.clearTimeout(timer);
+        if(panel.inert)timer=window.setTimeout(()=>show(true,true),90);
+      },options);
+      menu.addEventListener("pointerleave",()=>{
+        window.clearTimeout(timer);
+        if(hover) timer=window.setTimeout(()=>{
+          if(!menu.querySelector(":focus-visible"))show(false);
+        },260);
+      },options);
+      toggle.addEventListener("click",()=>show(panel.inert),options);
+      document.addEventListener("click",e=>{
+        if(e.target instanceof Element && (!menu.contains(e.target)||e.target.closest("a")))show(false);
+      },options);
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape"&&!panel.inert){toggle.focus();show(false);}
+      },options);
+      menu.addEventListener("focusout",e=>{
+        if(!menu.contains(e.relatedTarget as Node)&&!menu.matches(":hover"))show(false);
+      },options);
+      cleanups.push(()=>{controller.abort();window.clearTimeout(timer);});
+    }
 
     if (!reduceMotion.matches && finePointer.matches) {
       const magneticItems = Array.from(

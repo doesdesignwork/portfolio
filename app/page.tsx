@@ -6,6 +6,7 @@ import { projects, type Project } from "./data/projects";
 import styles from "./home.module.css";
 import "./numberless-layout.css";
 import "./audit-upgrades.css";
+import "./portfolio-navigation.css";
 
 const byNumber = (number: string) => {
   const project = projects.find((item) => item.number === number);
@@ -161,44 +162,26 @@ export default function Home() {
             priority
           />
         </Link>
+        <a className="workstatus" href="mailto:g@doesdesignwork.com" aria-label="Available for work"><span className="roll" aria-hidden="true" /></a>
         <nav aria-label="Primary navigation">
-          <Link href="#work">Work</Link>
-          <Link href="#about">About</Link>
-          <Link href="#contact">Contact</Link>
           <Link href="/cv/">CV</Link>
+          <Link href="#contact">Contact</Link>
         </nav>
       </header>
-
-      <aside
-        className={styles.marginRail}
-        aria-label="Page index"
-        data-side-index
-        data-active-section="top"
-      >
-        <nav aria-label="On this page">
-          {sideSections.map(([id, label], index) => (
-            <Link
-              key={id}
-              href={`#${id}`}
-              data-section-link={id}
-              aria-current={index === 0 ? "location" : undefined}
-            >
-              <span>{label}</span>
-            </Link>
-          ))}
-        </nav>
-        <p data-availability>
-          <a
-            href="mailto:g@doesdesignwork.com"
-            aria-label="Available for the right work — email Gerard"
-            data-availability-link
-          >
-            <span>Available for the </span>
-            <strong data-right-work>right</strong>
-            <span> work</span>
-            <i aria-hidden="true" />
-          </a>
-        </p>
+      <aside className="tab" aria-label="Page index">
+        <button type="button" aria-expanded="false" aria-controls="index" aria-label="Open navigation">
+          <span className="edge" aria-hidden="true"><i /></span>
+        </button>
+        <div id="index" inert>
+          <nav aria-label="On this page">
+            {sideSections.map(([id,label],index) => (
+              <Link key={id} href={`#${id}`} data-section-link={id}>
+                <small>0{index+1}</small>{label}
+              </Link>
+            ))}
+            <Link className="mobile" href="/cv/">View CV →</Link>
+          </nav>
+        </div>
       </aside>
 
       <main id="main-content" tabIndex={-1}>
