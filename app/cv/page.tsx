@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { InteriorHeader } from "@/app/components/interior-header";
+import PortfolioHeader from "../PortfolioHeader";
+import "../portfolio-navigation.css";
 import { lastModified, siteUrl } from "@/lib/site";
 import styles from "@/app/editorial-pages.module.css";
 
@@ -157,7 +158,8 @@ const structuredData = {
 export default function CvPage() {
   return (
     <div className={`${styles.page} site-page site-page--interior site-page--cv`}>
-      <InteriorHeader />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <PortfolioHeader cv />
       <main id="main-content" tabIndex={-1} className={`${styles.main} ${styles.cvMain} brand-main`}>
         <nav className={`${styles.breadcrumb} brand-breadcrumb`} aria-label="Breadcrumb">
           <Link href="/">Home</Link>

@@ -1,3 +1,4 @@
+import PortfolioHeader from "./PortfolioHeader";
 import Image from "next/image";
 import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
@@ -73,13 +74,7 @@ const capabilityGroups = [
   },
 ] as const;
 
-const sideSections = [
-  ["top", "Introduction"],
-  ["work", "Featured work"],
-  ["archive", "Archive"],
-  ["about", "Experience"],
-  ["contact", "Contact"],
-] as const;
+
 
 function ProjectLink({
   project,
@@ -147,42 +142,7 @@ export default function Home() {
         Skip to main content
       </a>
 
-      <header className={`${styles.header} brand-header`}>
-        <Link
-          className={`${styles.wordmark} brand-wordmark`}
-          href="#top"
-          aria-label="Gerard Teo, portfolio home"
-        >
-          <Image
-            src="/assets/g-image.webp"
-            alt=""
-            width={48}
-            height={48}
-            sizes="48px"
-            priority
-          />
-        </Link>
-        <a className="workstatus" href="mailto:g@doesdesignwork.com" aria-label="Available for work"><span className="roll" aria-hidden="true" /></a>
-        <nav aria-label="Primary navigation">
-          <Link href="/cv/">CV</Link>
-          <Link href="#contact">Contact</Link>
-        </nav>
-      </header>
-      <aside className="tab" aria-label="Page index">
-        <button type="button" aria-expanded="false" aria-controls="index" aria-label="Open navigation">
-          <span className="edge" aria-hidden="true"><i /></span>
-        </button>
-        <div id="index" inert>
-          <nav aria-label="On this page">
-            {sideSections.map(([id,label],index) => (
-              <Link key={id} href={`#${id}`} data-section-link={id}>
-                <small>0{index+1}</small>{label}
-              </Link>
-            ))}
-            <Link className="mobile" href="/cv/">View CV →</Link>
-          </nav>
-        </div>
-      </aside>
+      <PortfolioHeader />
 
       <main id="main-content" tabIndex={-1}>
         <section id="top" className={styles.hero} aria-labelledby="hero-title">
