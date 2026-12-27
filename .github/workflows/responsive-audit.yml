@@ -52,6 +52,9 @@ jobs:
           cat /tmp/portfolio-server.log
           exit 1
 
+      - name: Audit responsive showreel hero
+        run: node scripts/showreel-hero-audit.mjs
+
       - name: Audit responsive layouts
         run: node scripts/responsive-audit.mjs
 

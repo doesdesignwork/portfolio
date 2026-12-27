@@ -3,6 +3,17 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import styles from "./home.module.css";
 
+// Keep this query aligned with the portrait stage in home.module.css.
+const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
+const WIDE = {
+  src: "/showreel/from-mark-to-world-v3.mp4",
+  poster: "/showreel/poster.jpg",
+};
+const PORTRAIT = {
+  src: "/showreel/from-mark-to-world-mobile-v4.mp4",
+  poster: "/showreel/poster-mobile-v4.jpg",
+};
+
 export default function ShowreelHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -15,14 +26,20 @@ export default function ShowreelHero() {
     const stage = stageRef.current;
     if (!video || !stage) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const portrait = window.matchMedia(PORTRAIT_PHONE);
     let visible = true;
     let cancelled = false;
     let attempted = false;
+    let sourceGeneration = 0;
+    let switching = false;
+    let pendingMetadata: (() => void) | undefined;
 
     // The approved web master has 70% audio gain baked in, including on iOS.
     // Try audible autoplay first; respect browser policies with a muted fallback.
     const start = async () => {
-      if (cancelled || reduced.matches || manualPause.current || !visible || document.hidden) return;
+      if (cancelled || switching || reduced.matches || manualPause.current || !visible || document.hidden) return;
+      const generation = sourceGeneration;
+      video.autoplay = true;
       if (!attempted) {
         attempted = true;
         video.muted = false;
@@ -30,13 +47,44 @@ export default function ShowreelHero() {
       try {
         await video.play();
       } catch {
-        if (cancelled || !visible || manualPause.current || reduced.matches || document.hidden) return;
+        if (cancelled || generation !== sourceGeneration || switching || !visible || manualPause.current || reduced.matches || document.hidden) return;
         video.muted = true;
         await video.play().catch(() => {});
       }
     };
+    // Choose exactly one asset before playback; avoid preloading the desktop
+    // video on phones. On an orientation change, keep the elapsed edit time
+    // and the visitor's mute/pause choice.
+    const selectVariant = () => {
+      const variant = portrait.matches ? PORTRAIT : WIDE;
+      if (video.getAttribute("src") === variant.src) return;
+      const elapsed = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      const generation = ++sourceGeneration;
+      if (pendingMetadata) video.removeEventListener("loadedmetadata", pendingMetadata);
+      pendingMetadata = undefined;
+      video.pause();
+      switching = elapsed > 0;
+      video.autoplay = false;
+      video.poster = variant.poster;
+      video.preload = "metadata";
+      video.src = variant.src;
+      if (switching) {
+        pendingMetadata = () => {
+          if (cancelled || generation !== sourceGeneration) return;
+          pendingMetadata = undefined;
+          if (Number.isFinite(video.duration)) video.currentTime = Math.min(elapsed, Math.max(0, video.duration - 0.05));
+          switching = false;
+          void start();
+        };
+        video.addEventListener("loadedmetadata", pendingMetadata, { once: true });
+      }
+      video.load();
+      if (!switching) {
+        void start();
+      }
+    };
     const pauseIfHidden = () => {
-      if (document.hidden) video.pause();
+      if (document.hidden) { video.autoplay = false; video.pause(); }
       else void start();
     };
     const onMotionChange = () => {
@@ -44,26 +92,27 @@ export default function ShowreelHero() {
         video.pause();
         video.autoplay = false;
       } else {
-        video.autoplay = true;
         void start();
       }
     };
-    video.autoplay = !reduced.matches;
-    if (!reduced.matches) void start();
+    selectVariant();
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (!visible) video.pause();
+      if (!visible) { video.autoplay = false; video.pause(); }
       else void start();
     }, { threshold: 0.1 });
     observer.observe(stage);
     document.addEventListener("visibilitychange", pauseIfHidden);
     reduced.addEventListener("change", onMotionChange);
+    portrait.addEventListener("change", selectVariant);
     return () => {
       cancelled = true;
       video.pause();
       observer.disconnect();
       document.removeEventListener("visibilitychange", pauseIfHidden);
       reduced.removeEventListener("change", onMotionChange);
+      portrait.removeEventListener("change", selectVariant);
+      if (pendingMetadata) video.removeEventListener("loadedmetadata", pendingMetadata);
     };
   }, []);
 
@@ -90,6 +139,7 @@ export default function ShowreelHero() {
       await video.play().catch(() => {});
     } else {
       manualPause.current = true;
+      video.autoplay = false;
       video.pause();
     }
   }
@@ -121,16 +171,13 @@ export default function ShowreelHero() {
           ref={videoRef}
           className={styles.showreelVideo}
           aria-label="From Mark to World, Gerard Teo's portfolio showreel"
-          poster="/showreel/poster.jpg"
-          preload="metadata"
+          preload="none"
           playsInline
           loop
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
-        >
-          <source src="/showreel/from-mark-to-world-v3.mp4" type="video/mp4" />
-        </video>
+        />
       </div>
       <button className={styles.showreelKeyboardControl} onClick={() => void togglePlayback()} type="button">
         {playing ? "Pause showreel" : "Play showreel"}
