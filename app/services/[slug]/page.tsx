@@ -114,7 +114,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
         <div className={`${styles.serviceGrid} brand-service-grid`}>
           <section className={`${styles.serviceBlock} brand-service-block`}>
-            <h2>Common problems</h2>
+            <h2>What we can achieve</h2>
             <ul>{service.problems.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
           <section className={`${styles.serviceBlock} brand-service-block`}>

@@ -25,8 +25,8 @@ const archiveNotes: Record<string, string> = {
   "01": "A fashion identity built from naming through digital retail and physical touchpoints.",
   "03": "Four premium card ideas, including two DBS co-branded directions.",
   "06": "A property identity drawn directly from the building.",
-  "09": "A more consistent identity without erasing the school’s history.",
-  "14": "Licensed characters worked into the shoes, not simply printed on top.",
+  "09": "A cohesive identity that honours the school’s heritage.",
+  "14": "Licensed characters integrated into the footwear design.",
   "10": "Technical ingredient benefits turned into products people could picture.",
   "11": "Six restaurant brands connected by one clear group structure.",
   "15": "Three beauty ranges made clearer at shelf while keeping their brand cues.",
@@ -45,7 +45,7 @@ const capabilityGroups = [
   },
   {
     title: "Systems",
-    description: "Turn that idea into a visual language that can stretch without falling apart.",
+    description: "Turn that idea into a visual language that stays recognisable as it grows.",
     items: [
       "Brand identity",
       "Campaign systems",
@@ -166,8 +166,7 @@ export default function Home() {
             </h1>
             <div>
               <p>
-                I make complex briefs easier to understand, then turn them into brands,
-                products, campaigns and experiences that hold together in the real world.
+                I turn ambitious briefs into clear brands, products, campaigns and experiences designed to work together in the real world.
               </p>
               <div className={styles.heroActions}>
                 <Link href="#work">View Work ↓</Link>
@@ -194,24 +193,21 @@ export default function Home() {
           <div className="audit-product-signal" data-reveal="intro">
             <p>Expanding the system</p>
             <div>
-              <strong>Applying senior visual craft to digital product problems.</strong>
+              <strong>Bringing senior visual craft to useful digital products.</strong>
               <span>UX design · Product thinking · NTU PaCE 2026</span>
             </div>
           </div>
 
           <div data-intro-panel data-reveal="intro">
             <p data-intro-kicker>
-              Good work gets weaker when thinking, design and production drift apart.
+              Strong work connects thinking, design and production.
             </p>
             <div data-intro-copy>
               <p>
-                I like to stay close to all three. I help make sense of the brief, set a
-                clear direction and carry the idea through the awkward real-world details
-                that decide whether it works.
+                I stay close to all three. I clarify the brief, set a clear direction and carry the idea through the practical production details that bring it to life.
               </p>
               <p>
-                That means fewer handovers, fewer lost decisions and a finished piece that
-                still feels like the original idea.
+                That keeps collaboration focused, decisions connected and the finished work true to the original idea.
               </p>
             </div>
             <dl data-intro-facts>
@@ -236,10 +232,9 @@ export default function Home() {
           aria-labelledby="manifesto-title"
         >
           <p>Working principle</p>
-          <h2 id="manifesto-title">Clarity before decoration.</h2>
+          <h2 id="manifesto-title">Clarity gives design purpose.</h2>
           <p>
-            The work should make sense before it tries to impress. Once the idea is clear,
-            the visual choices have something solid to do.
+            A clear idea gives every visual choice purpose. The finished work communicates with confidence and character.
           </p>
         </section>
 
@@ -248,8 +243,7 @@ export default function Home() {
             <p>Featured case studies</p>
             <h2 id="work-title">Work with a point.</h2>
             <span>
-              Brand systems, product thinking, spatial experience and consumer craft. The
-              medium changes; the need for a clear idea does not.
+              Brand systems, product thinking, spatial experience and consumer craft. A clear idea connects every medium.
             </span>
           </header>
 
@@ -271,7 +265,7 @@ export default function Home() {
               <span className="product-study-visual">
                 <span className="product-study-copy">
                   <span className="product-study-kicker">UX / Product capstone · NTU PaCE 2026</span>
-                  <h3>Put the explanation where the confusion is.</h3>
+                  <h3>Make lab results easier to understand.</h3>
                   <span>
                     A medical-literacy concept for HealthHub lab results, shaped by 76 survey
                     responses, 10 interviews and first-round Maze usability testing.
@@ -299,7 +293,7 @@ export default function Home() {
                     </span>
                     <span className="product-flow-step">
                       <b>02</b>
-                      <span>Unfamiliar term</span>
+                      <span>Clinical term</span>
                     </span>
                     <span className="product-flow-step">
                       <b>03</b>
@@ -317,7 +311,7 @@ export default function Home() {
                   <strong>HealthHub medical literacy</strong>
                   <small>Research · Prioritisation · Prototype · Usability testing</small>
                 </span>
-                <span>A small UI intervention aimed at a specific comprehension and trust gap.</span>
+                <span>A focused UI concept designed to support comprehension and confidence.</span>
                 <span aria-hidden="true">↗</span>
               </span>
             </Link>
@@ -395,15 +389,10 @@ export default function Home() {
                 and studio co-founder.
               </p>
               <p>
-                More recently I formalised my UX and digital product training. The useful
-                shift is not pretending brand experience makes me a finished product
-                designer; it is applying years of systems thinking to users, tasks, flows
-                and prototypes with more rigour.
+                More recently, I formalised my UX and digital product training. I now bring years of systems thinking to user research, tasks, flows and prototypes with greater rigour.
               </p>
               <p>
-                I still like making the thing. I stay close to the brief, the team and the
-                production details so the idea does not get polished into something bland
-                on its way out the door.
+                I enjoy making the work, too. I stay close to the brief, the team and the production details so the finished design retains its original character and intent.
               </p>
             </div>
           </div>
@@ -430,20 +419,20 @@ export default function Home() {
         >
           <header className="brand-section-head">
             <p>How the work gets made</p>
-            <h2 id="process-title">Start with the problem. Build what lasts.</h2>
+            <h2 id="process-title">Start with purpose. Build what lasts.</h2>
           </header>
           <ol>
             <li data-reveal="process" data-reveal-delay="0" data-process-point>
-              <h3>Get the problem straight</h3>
-              <p>Work out who it is for, what is getting in the way and what actually needs to change.</p>
+              <h3>Define the opportunity</h3>
+              <p>Understand who it is for, what they need and what success looks like.</p>
             </li>
             <li data-reveal="process" data-reveal-delay="1" data-process-point>
               <h3>Map the system and the task</h3>
-              <p>Find the relationships, hierarchy, flow and rules before adding visual polish.</p>
+              <p>Establish the relationships, hierarchy and flow that guide the visual design.</p>
             </li>
             <li data-reveal="process" data-reveal-delay="2" data-process-point>
               <h3>Make, test and carry it through</h3>
-              <p>Prototype the idea across real situations, learn what breaks and stay close through delivery.</p>
+              <p>Prototype the idea in real situations, learn what works and refine the details through delivery.</p>
             </li>
           </ol>
         </section>
@@ -452,7 +441,7 @@ export default function Home() {
       <footer id="contact" className={styles.footer}>
         <div data-reveal="contact" data-reveal-delay="0">
           <p>Roles, collaborations and selected projects</p>
-          <h2>Got something that needs sorting out?</h2>
+          <h2>Let’s make what’s next.</h2>
         </div>
         <div className={`${styles.contactLinks} brand-contact-links`}>
           <a

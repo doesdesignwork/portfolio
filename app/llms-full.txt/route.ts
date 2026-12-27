@@ -19,7 +19,7 @@ ${project.summary}
 
 **Context:** ${project.context}
 
-${project.credit ? `**Credit:** ${project.credit}\n\n` : ""}${project.year ? `**Year:** ${project.year}\n\n` : ""}**Business problem:** ${project.challenge}
+${project.credit ? `**Credit:** ${project.credit}\n\n` : ""}${project.year ? `**Year:** ${project.year}\n\n` : ""}**Design objective:** ${project.challenge}
 
 **My responsibility:** ${project.role}
 
@@ -42,19 +42,19 @@ const productPractice = `## Product practice. HealthHub medical literacy UX caps
 
 **Disciplines:** UX Design · Product Prioritisation · Research Synthesis · Figma Prototyping · Usability Testing
 
-**Problem explored:** HealthHub-style lab results can expose clinical terminology and numerical results without enough plain-language context. Caregivers and patients may leave the product to search externally before they understand what a term means.
+**Opportunity explored:** HealthHub-style lab results offer an opportunity to explain clinical terminology and numerical results in plain language. Research explored how people seek definitions externally and how in-context explanations can support understanding.
 
-**Primary research:** Survey N=76, including 32 respondents who identified as caregivers, plus 10 interviews. In the capstone sample, caregivers reported leaving to Google unfamiliar medical terminology after viewing results; 70% of interview participants asked for plain-language explanations without being prompted. These are directional sample findings, not population estimates.
+**Primary research:** Survey N=76, including 32 respondents who identified as caregivers, plus 10 interviews. In the capstone sample, caregivers reported leaving to Google unfamiliar medical terminology after viewing results; 70% of interview participants asked for plain-language explanations spontaneously. These are directional sample findings, not population estimates.
 
-**Product decision:** Medical literacy was chosen over appointment booking, profile-switching redesign and a multilingual overhaul because it was a repeated research signal, had meaningful comprehension and trust implications, was addressable at the interface layer and could be evaluated through task testing. Appointment scarcity was treated as an operations/capacity problem; profile switching touched authentication/security scope; multilingual overhaul required wider content and infrastructure investment.
+**Product decision:** Medical literacy was chosen over appointment booking, profile-switching redesign and a multilingual overhaul because it was a repeated research signal, had meaningful comprehension and trust implications, was addressable at the interface layer and could be evaluated through task testing. Appointment availability was identified as an operations and capacity opportunity; profile switching touched authentication/security scope; multilingual overhaul required wider content and infrastructure investment.
 
-**How-might-we:** How might we help caregivers and patients understand lab results without ever leaving the app?
+**How-might-we:** How might we help caregivers and patients understand lab results directly within the app?
 
 **Prototype:** Make clinical terms visibly tappable and provide an inline plain-language explanation covering what the term measures and the meaning of the result while keeping the user in the lab-result context. Any production version would require clinical review, content governance and clear boundaries between explanation and diagnosis.
 
-**Validation:** Unmoderated Maze test with 13 participants. First-attempt task success was 69.2%, with an average duration of 87.4 seconds to find and read the explanation. Round-one misses mainly exposed navigation/discoverability problems around finding lab results and recognising the tappable affordance, creating a clear refinement target.
+**Validation:** Unmoderated Maze test with 13 participants. First-attempt task success was 69.2%, with an average duration of 87.4 seconds to find and read the explanation. Round-one findings identified an opportunity to strengthen navigation and discoverability of lab results and tappable terms.
 
-**Key learning:** UX cannot fix non-UX constraints; sample quality matters more than headline sample size; small interventions can be plausible high-value MVPs; discoverability is part of comprehension.
+**Key learning:** focus UX effort where the interface can make a meaningful difference; sample quality matters more than headline sample size; small interventions can be plausible high-value MVPs; discoverability is part of comprehension.
 
 **Evidence policy:** A self-timed before/after timing comparison appeared in the course presentation, but the portfolio does not present it as validated user-performance evidence. The case study does not claim a shipped HealthHub feature or production metrics.`;
 
@@ -66,7 +66,7 @@ Canonical portfolio: ${siteUrl}/
 
 Last updated: ${lastModified}
 
-Gerard Teo is a Singapore-based Art Director and Senior Brand & Experience Designer who stays close to the work from problem framing through delivery. He works across creative direction, brand systems, campaigns, packaging, experiential design, 3D visualisation and, through formal UX/product training, research synthesis, product prioritisation, task flows, prototyping and usability testing.
+Gerard Teo is a Singapore-based Art Director and Senior Brand & Experience Designer who stays close to the work from objective-setting through delivery. He works across creative direction, brand systems, campaigns, packaging, experiential design, 3D visualisation and, through formal UX/product training, research synthesis, product prioritisation, task flows, prototyping and usability testing.
 
 ${productPractice}
 
@@ -78,7 +78,7 @@ Apple, L'Oréal, Unilever, Dow, Singtel, StarHub, BlackBerry, MTV Asia, EMI Musi
 
 ## Working approach
 
-1. Get the problem straight: agree on the user or audience, the friction and the decision the work needs to influence.
+1. Define the opportunity: agree on the audience, what people need, and the decision the work should support.
 2. Map the system and the task: establish relationships, hierarchy, flows and rules before visual polish.
 3. Make, test and carry it through: prototype across real situations, learn what breaks and stay close through delivery.
 

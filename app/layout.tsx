@@ -146,7 +146,7 @@ const productPracticeWork = {
   identifier: "gerard-teo-product-practice-healthhub-medical-literacy",
   url: `${siteUrl}/work/healthhub-caregiver-ux/`,
   name: "HealthHub Medical Literacy UX Capstone",
-  headline: "Put the explanation where the confusion is",
+  headline: "Make lab results easier to understand",
   description:
     "NTU PaCE UX and Digital Product Management capstone using survey research, interviews, prioritisation, prototyping and Maze usability testing to explore plain-language explanations for lab results.",
   genre: ["UX Design", "Digital Product Design", "Healthcare", "Usability Testing", "Academic Capstone"],
