@@ -36,7 +36,27 @@ for (const viewport of viewports) {
     await page.evaluate(async () => document.fonts.ready);
     await page.waitForTimeout(100);
 
-    const result = await page.evaluate(({ route, minimumFontSize }) => {
+    // The approved home navigation uses a persistent CV/Contact header and
+    // an accessible page-index menu for Experience (About) and Work.
+    // Test the real visible, focusable route, not a retired inline label.
+    let aboutNavReachable = route !== "/";
+    if (route === "/") {
+      const menu = page.locator('aside.tab > button[aria-controls="index"]');
+      if (await menu.isVisible()) {
+        await menu.click();
+        const about = page.locator('#index a[href="#about"]');
+        await page.waitForFunction(() => document.querySelector("#index")?.inert === false);
+        aboutNavReachable = await about.isVisible() &&
+          (await menu.getAttribute("aria-expanded")) === "true" &&
+          (await about.getAttribute("href")) === "#about";
+        await about.focus();
+        aboutNavReachable &&= await about.evaluate(link => document.activeElement === link);
+        await page.keyboard.press("Escape");
+        aboutNavReachable &&= (await menu.getAttribute("aria-expanded")) === "false";
+      }
+    }
+
+    const result = await page.evaluate(({ route, minimumFontSize, aboutNavReachable }) => {
       const root = document.querySelector(".site-page");
       if (!(root instanceof HTMLElement)) {
         return { overflow: true, undersized: ["Missing .site-page"], assertions: ["Missing site root"] };
@@ -79,11 +99,8 @@ for (const viewport of viewports) {
 
       const assertions = [];
       if (route === "/") {
-        const about = [...document.querySelectorAll("header nav a")].find(
-          (link) => link.textContent?.trim() === "About",
-        );
-        if (!(about instanceof HTMLElement) || !visible(about)) {
-          assertions.push("About navigation is not visible");
+        if (!aboutNavReachable) {
+          assertions.push("Experience (About) navigation is not reachable from the page index");
         }
 
         const productLink = document.querySelector('a[href="/work/healthhub-caregiver-ux/"]');
@@ -121,7 +138,7 @@ for (const viewport of viewports) {
       }
 
       return { overflow, undersized, assertions };
-    }, { route, minimumFontSize });
+    }, { route, minimumFontSize, aboutNavReachable });
 
     if (result.overflow || result.undersized.length || result.assertions.length || runtimeErrors.length) {
       failures.push({ viewport: viewport.name, route, ...result, runtimeErrors });
