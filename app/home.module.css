@@ -1281,6 +1281,14 @@
   border: 0;
   overflow: hidden;
   cursor: pointer;
+  background: url("/showreel/poster.jpg") center / contain no-repeat;
+}
+/* Portrait phones load the separately composed Mobile V4 cut, not a crop. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .showreelStage {
+    aspect-ratio: 9 / 16;
+    background-image: url("/showreel/poster-mobile-v4.jpg");
+  }
 }
 .showreelVideo {
   position: absolute !important;

@@ -849,3 +849,8 @@ When considering a new idea, ask:
 > Does this make the work easier to understand, the thinking easier to see, or the experience meaningfully better?
 
 If the answer is only “it looks more impressive,” it probably does not belong.
+
+## Responsive showreel hero
+
+- Portrait phone viewports up to 767px wide use the approved native 9:16 Mobile V4 showreel, full bleed edge-to-edge. Landscape and larger viewports retain the approved 16:9 V3 hero.
+- Load only the matching MP4 and poster. Both have the same edit duration and baked 70% audio gain. Preserve mute, pause and media time on a viewport/orientation change; allow audible autoplay only when supported, otherwise start muted. Pause with reduced-motion preference or when hidden/outside the viewport. No visible playback controls.
