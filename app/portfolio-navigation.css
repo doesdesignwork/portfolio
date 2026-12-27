@@ -70,7 +70,7 @@ body .site-page aside.tab,body .site-page aside.tab.open{top:12px}
 body .site-page:is(.site-page--home,.site-page--cv) header.brand-header{padding-right:calc(var(--align-edge) + 58px)!important}
 body .site-page:is(.site-page--home,.site-page--cv) header.brand-header .workstatus{left:calc(var(--align-edge) + 40px)!important;max-width:calc(100vw - 260px)}
 }
-@media(max-width:365px){body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria-label] a[href]{font-size:13px!important}}
+@media(max-width:365px){body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria-label] a[href]{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){.site-page .tab #index,.edge i:before,.edge i:after{transition:none}}
 .site-page aside.tab button .edge{background:transparent;color:#5a4fcf;border-radius:0;box-shadow:none}body .site-page:is(.site-page--home,.site-page--cv) header.brand-header .workstatus{max-width:none;white-space:nowrap}@media(max-width:410px){body .site-page:is(.site-page--home,.site-page--cv) header.brand-header .workstatus{white-space:normal;max-width:88px;text-wrap:balance}}body .site-page:is(.site-page--home,.site-page--cv) header.brand-header{background:rgba(242,240,235,.7)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}body .site-page aside.tab #index{background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}@media(prefers-reduced-motion:no-preference){.pending:not(:focus-within){opacity:0!important}}@media print{.pending{opacity:1!important}}body .site-page .brand-header .workstatus span.roll{display:grid;overflow:hidden;line-height:1.4;white-space:nowrap;color:inherit}
 .roll::before,.roll::after{grid-area:1/1;transition:transform .32s cubic-bezier(.22,.7,.25,1)}
@@ -90,3 +90,6 @@ body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria
 .site-page--cv > .brand-header{--paper-bright:#faf9f6;--signal:#5a4fcf;height:var(--brand-header-height,72px)!important;position:sticky!important;top:0;z-index:120;border-bottom:1px solid #252a2e21}
 .site-page--cv > .brand-header nav a[aria-current="page"]{opacity:1}
 @media print{body .site-page.site-page--cv > :is(header.brand-header,aside.tab){display:none!important}}
+
+/* Keep the shared page-index icon button on the canonical UI typeface. */
+.site-page aside.tab button { font-family: var(--brand-font-text, ui-sans-serif) !important; }

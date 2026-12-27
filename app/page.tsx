@@ -1,4 +1,5 @@
 import PortfolioHeader from "./PortfolioHeader";
+import ShowreelHero from "./ShowreelHero";
 import Image from "next/image";
 import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
@@ -145,6 +146,7 @@ export default function Home() {
       <PortfolioHeader />
 
       <main id="main-content" tabIndex={-1}>
+        <ShowreelHero />
         <section id="top" className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroIdentity}>
             <p>Gerard Teo</p>

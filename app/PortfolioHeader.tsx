@@ -63,7 +63,7 @@ export default function PortfolioHeader({ cv = false }: { cv?: boolean }) {
       <header className={`${styles.header} brand-header`}>
         <Link
           className={`${styles.wordmark} brand-wordmark`}
-          href={cv ? "/" : "#top"}
+          href={cv ? "/" : "#showreel"}
           aria-label="Gerard Teo, portfolio home"
         >
           <Image

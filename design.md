@@ -299,7 +299,7 @@ Primary links remain:
 - Contact
 - CV
 
-`About` must remain accessible on mobile.
+`About` must remain accessible on mobile. The approved shared header exposes CV and Contact directly; the page-index menu exposes Featured work, Archive and Experience (About) on every supported viewport. This menu must be keyboard-accessible, reveal its panel on activation, and close on Escape. Header links retain the 16px readability floor.
 
 The CV page stays available through navigation, but large duplicate CV action buttons are intentionally reduced/removed unless specifically needed.
 
