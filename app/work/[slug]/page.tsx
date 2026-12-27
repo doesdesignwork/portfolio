@@ -40,7 +40,7 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
     return {
       kicker: "Experience logic",
       title: "How the space was organised around the visitor.",
-      challenge: "The visitor problem",
+      challenge: "The visitor experience objective",
       approach: "Journey and hierarchy",
       deliverables: "What shaped the environment",
       outcome: "What the design changed",
@@ -56,8 +56,8 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
   ) {
     return {
       kicker: "Range logic",
-      title: "How the system created difference without losing recognition.",
-      challenge: "The shelf problem",
+      title: "How the system creates distinctiveness and builds recognition.",
+      challenge: "The shelf opportunity",
       approach: "The range system",
       deliverables: "What changed across the pack",
       outcome: "The design outcome",
@@ -74,7 +74,7 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
     return {
       kicker: "System logic",
       title: "How the identity idea became a usable system.",
-      challenge: "The brand problem",
+      challenge: "The brand objective",
       approach: "The core idea",
       deliverables: "The system in use",
       outcome: "The design outcome",
@@ -86,7 +86,7 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
     return {
       kicker: "Product expression",
       title: "How the idea was built into the object people would actually meet.",
-      challenge: "The product problem",
+      challenge: "The product opportunity",
       approach: "The design logic",
       deliverables: "What was developed",
       outcome: "The review value",
@@ -98,7 +98,7 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
     return {
       kicker: "Concept logic",
       title: "How an abstract proposition became something people could evaluate.",
-      challenge: "The communication problem",
+      challenge: "The communication objective",
       approach: "The visualisation logic",
       deliverables: "What was made visible",
       outcome: "The review value",
@@ -108,7 +108,7 @@ const getStoryLanguage = (discipline: string): StoryLanguage => {
 
   return {
     kicker: "How the work came together",
-    title: "What needed solving, and how I approached it.",
+    title: "The objective and my approach.",
     challenge: "The brief",
     approach: "The idea",
     deliverables: "What I made",

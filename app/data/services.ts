@@ -24,14 +24,14 @@ export const services: Service[] = [
       "brand architecture designer",
     ],
     description:
-      "I create brand identities that work beyond the launch slide, from naming and the core visual idea to campaigns, digital, print, environments and motion.",
+      "I create brand identities built to grow, from naming and the core visual idea to campaigns, digital, print, environments and motion.",
     intro:
-      "A useful identity is not a large folder of logo files. It is a small set of strong decisions that helps people make consistent work, even when the format, team or production constraints change.",
+      "A useful identity starts with a focused set of strong decisions, giving teams a consistent visual language across formats, partners and production requirements.",
     problems: [
       "You are launching something new and need a clear name, idea and identity.",
-      "The brand looks different every time a new team or supplier touches it.",
-      "Several offers or sub-brands have grown without a clear relationship.",
-      "The identity works in one format but falls apart across campaigns, screens, print or spaces.",
+      "You want every team and supplier to express the brand consistently.",
+      "You want a clear relationship across a growing portfolio of offers and sub-brands.",
+      "You want an adaptable identity that works across campaigns, screens, print and spaces.",
     ],
     scope: [
       "Naming and positioning",
@@ -42,7 +42,7 @@ export const services: Service[] = [
       "Practical guidelines and production direction",
     ],
     approach:
-      "I find the few elements that must stay recognisable, test them early on real applications and write down only the rules people genuinely need. The aim is a system that is easy to use, not impressive to file away.",
+      "I identify the core recognisable elements, test them on real applications and document practical guidelines. The aim is an identity system that teams can use confidently.",
     proofProjectNumbers: ["13", "01", "06", "09", "11"],
   },
   {
@@ -59,12 +59,12 @@ export const services: Service[] = [
     description:
       "I shape exhibitions and branded spaces around what visitors should notice, understand and remember, then use clear visual direction and 3D views to make the idea buildable.",
     intro:
-      "An exhibition should not feel like a collection of departments competing for wall space. I help organise the story, set the hierarchy and give the whole environment one recognisable visual language.",
+      "A memorable exhibition brings every story together in one coherent visitor experience. I organise the content, establish hierarchy and give the environment a recognisable visual language.",
     problems: [
-      "The content is technical, corporate or difficult to grasp on a busy exhibition floor.",
-      "The space feels assembled from separate graphics rather than one visitor experience.",
+      "You want technical or corporate content to be clear and engaging on a busy exhibition floor.",
+      "You want the space and graphics to create one connected visitor experience.",
       "The team needs to understand the scale and flow before committing to fabrication.",
-      "The brand becomes inconsistent across the booth, screens, signage and event materials.",
+      "You want a cohesive brand across the booth, screens, signage and event materials.",
     ],
     scope: [
       "Central concept and visitor story",
@@ -75,7 +75,7 @@ export const services: Service[] = [
       "Creative direction through production handoff",
     ],
     approach:
-      "I organise the content around the visitor journey, create one visual language for the space and use 3D views to settle hierarchy, scale and flow before expensive production decisions begin.",
+      "I organise the content around the visitor journey, create one visual language for the space and use 3D views to settle hierarchy, scale and flow to support informed production decisions.",
     proofProjectNumbers: ["08", "06", "11"],
   },
   {
@@ -92,12 +92,12 @@ export const services: Service[] = [
     description:
       "I design packaging ranges and product visuals that make the idea clear quickly, separate variants properly and still feel like one recognisable brand.",
     intro:
-      "Packaging has very little time to explain itself. The product, benefit and variant need to read quickly, while the whole range still looks related. Good visualisation also lets a team judge the idea before money is spent on production.",
+      "Great packaging communicates at a glance. The product, benefit and variant are easy to recognise, and the range feels connected. Realistic visualisation gives teams confidence before production.",
     problems: [
-      "Customers cannot tell the products or variants apart at a glance.",
-      "A new product idea is still too technical or abstract to evaluate.",
-      "The range has grown so far that the parent brand is becoming hard to recognise.",
-      "The team needs believable product and packaging visuals before production.",
+      "You want shoppers to recognise products and variants at a glance.",
+      "You want to make a technical product idea tangible and ready for review.",
+      "You want the parent brand to stay recognisable as the range grows.",
+      "You want convincing product and packaging visuals to guide production decisions.",
     ],
     scope: [
       "Packaging concepts and range systems",

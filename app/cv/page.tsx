@@ -177,8 +177,7 @@ export default function CvPage() {
           <p className={`${styles.deck} brand-deck`}>
             I have spent 26+ years making brands, campaigns, packaging and
             experiences across agency, independent and in-house teams. I clarify
-            the brief, set the direction and stay close to the making so the idea
-            does not get lost.
+            the brief, set the direction and stay close to the making so the idea stays clear from direction to delivery.
           </p>
           <div className={`${styles.cvActions} brand-action-row`}>
             <a href="mailto:g@doesdesignwork.com">Email Gerard</a>

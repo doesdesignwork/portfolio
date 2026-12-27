@@ -27,18 +27,18 @@ const productPractice = {
     interviews: 10,
     directionalSignals: [
       "Caregivers in the capstone research sample reported Googling unfamiliar medical terms after viewing results.",
-      "70% of interview participants asked for plain-language explanations without being prompted.",
+      "70% of interview participants spontaneously asked for plain-language explanations.",
     ],
     note: "Capstone sample findings are directional and are not population estimates.",
   },
   businessProblem:
-    "Lab results can expose clinical shorthand and numerical values without enough plain-language context, causing users to leave the product to understand what they are seeing.",
+    "Lab results create an opportunity to explain clinical shorthand and numerical values in plain language. Research explored how in-context guidance could support understanding.",
   responsibility:
     "Research synthesis, UX framing, product prioritisation, interaction concept, Figma prototype, Maze usability testing and reflection.",
   strategicDecision:
-    "Focus on medical literacy rather than appointment booking, profile switching or a multilingual overhaul because it was a repeated research signal, interface-solvable within scope and measurable through task testing.",
+    "Prioritise medical literacy because it was a repeated research signal, interface-solvable within scope and measurable through task testing. Appointment booking, profile switching and multilingual support are future opportunities.",
   howMightWe:
-    "How might we help caregivers and patients understand lab results without ever leaving the app?",
+    "How might we help caregivers and patients understand lab results directly within the app?",
   produced:
     "A prototype pattern that makes clinical terms visibly tappable and provides an inline plain-language explanation while preserving the lab-result context.",
   validation: {
@@ -52,7 +52,7 @@ const productPractice = {
   evidencePolicy:
     "The portfolio does not present the self-timed 54s to 13s comparison from the course presentation as validated user-performance evidence and does not claim production metrics.",
   outcome:
-    "Demonstrates product judgement through research, problem selection, scope boundaries, prototyping, first-round validation and explicit acknowledgement of clinical content-governance dependencies.",
+    "Demonstrates product judgement through research, opportunity selection, scope definition, prototyping, first-round validation and explicit acknowledgement of clinical content-governance dependencies.",
   url: `${siteUrl}/work/healthhub-caregiver-ux/`,
 };
 

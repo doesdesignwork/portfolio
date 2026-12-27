@@ -53,23 +53,23 @@ const gapFlow = [
   },
   {
     number: "02",
-    label: "Term is unfamiliar",
-    detail: "Clinical shorthand such as HbA1c appears without enough plain-language context.",
+    label: "A clinical term needs context",
+    detail: "Clinical shorthand such as HbA1c creates an opportunity for a plain-language explanation.",
   },
   {
     number: "03",
-    label: "App is abandoned",
-    detail: "The user leaves the flow to search the term elsewhere.",
+    label: "External search",
+    detail: "The user searches elsewhere for a definition.",
   },
   {
     number: "04",
-    label: "Search adds noise",
-    detail: "Different sources, terminology and risk framing can create more uncertainty.",
+    label: "Multiple information sources",
+    detail: "Different sources, terminology and risk framing can make a consistent explanation especially valuable.",
   },
   {
     number: "05",
-    label: "Next step is unclear",
-    detail: "The result is visible, but the user still has to decide what it means and what to do.",
+    label: "Understanding guides the next step",
+    detail: "The result is visible, creating an opportunity to explain its meaning and support the next step.",
   },
 ] as const;
 
@@ -77,32 +77,32 @@ const researchSignals = [
   {
     value: "100%",
     label: "of caregivers in the primary research sample reported Googling unfamiliar medical terms after viewing results",
-    note: "Directional sample signal, not a population estimate.",
+    note: "Directional finding within the research sample.",
   },
   {
     value: "70%",
-    label: "of interview participants asked for plain-language explanations without being prompted",
+    label: "of interview participants spontaneously asked for plain-language explanations",
     note: "10 interviews were conducted in the capstone research.",
   },
   {
     value: "32 / 76",
     label: "survey respondents identified as caregivers, so caregiver-specific findings were filtered to that group",
-    note: "Sample quality changed the priorities more than raw sample size.",
+    note: "Focusing on the relevant caregiver sample sharpened the priorities.",
   },
 ] as const;
 
 const scopeChoices = [
   {
     title: "Appointment booking",
-    reason: "A capacity and operations problem. Better screens cannot create more appointment slots.",
+    reason: "An opportunity for operational and appointment-capacity improvements beyond the interface scope.",
   },
   {
     title: "Profile switching",
-    reason: "Touches authentication and security flows, which pushed it beyond this capstone scope.",
+    reason: "A valuable future direction involving authentication and security flows.",
   },
   {
     title: "Multilingual overhaul",
-    reason: "A valuable direction, but one that requires larger content, governance and infrastructure investment.",
+    reason: "A valuable future direction requiring wider content, governance and infrastructure investment.",
   },
 ] as const;
 
@@ -150,7 +150,7 @@ const structuredData = {
   "@id": `${siteUrl}/work/healthhub-caregiver-ux/#creative-work`,
   url: `${siteUrl}/work/healthhub-caregiver-ux/`,
   name: "HealthHub Medical Literacy UX Capstone",
-  headline: "Put the explanation where the confusion is",
+  headline: "Make lab results easier to understand",
   description:
     "NTU PaCE UX and Digital Product Management capstone using survey research, interviews, prioritisation, prototyping and usability testing to explore plain-language explanations for lab results.",
   creator: {
@@ -186,12 +186,9 @@ export default function HealthHubCaregiverUxPage() {
             </div>
 
             <div className={styles.heroTitle}>
-              <h1>The result was visible. The meaning wasn&apos;t.</h1>
+              <h1>Helping people understand their lab results.</h1>
               <p>
-                Health portals can show lab results immediately, but clinical shorthand can
-                still leave caregivers and patients asking a basic question: what does this
-                actually mean? My capstone focused on that moment of confusion rather than
-                redesigning the whole product.
+                Health portals provide immediate access to lab results. My capstone explored a focused opportunity to make their clinical terminology easier for caregivers and patients to understand, right within the existing experience.
               </p>
             </div>
 
@@ -217,8 +214,8 @@ export default function HealthHubCaregiverUxPage() {
 
           <section className={styles.flowHero} aria-labelledby="gap-title">
             <header>
-              <p>The gap</p>
-              <h2 id="gap-title">Every unexplained result can become an exit from the product.</h2>
+              <p>The opportunity</p>
+              <h2 id="gap-title">Clear explanations help people stay in context.</h2>
             </header>
             <div className={styles.flowGrid}>
               {gapFlow.map((step) => (
@@ -236,7 +233,7 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.research} aria-labelledby="research-title">
             <header className={styles.sectionHead}>
               <p>Research signal</p>
-              <h2 id="research-title">The request was not “give me more features.” It was “help me understand this.”</h2>
+              <h2 id="research-title">The research identified a clear priority: help people understand their results.</h2>
             </header>
 
             <div className={styles.signalGrid}>
@@ -258,7 +255,7 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.decision} aria-labelledby="decision-title">
             <header className={styles.sectionHeadDark}>
               <p>Key product decision</p>
-              <h2 id="decision-title">The most important screen was the one I decided not to design.</h2>
+              <h2 id="decision-title">A focused product decision, guided by evidence.</h2>
             </header>
 
             <div className={styles.decisionGrid}>
@@ -266,12 +263,10 @@ export default function HealthHubCaregiverUxPage() {
                 <span>Chosen</span>
                 <h3>Medical literacy</h3>
                 <p>
-                  Every interview surfaced the comprehension problem. It had meaningful stakes,
-                  could be addressed at the interface layer, and gave the project a clear
-                  before-and-after behaviour to test.
+                  Every interview surfaced the need for clearer understanding. It was a meaningful opportunity, addressable at the interface layer, with a clear before-and-after behaviour to test.
                 </p>
                 <ul>
-                  <li>Repeated, unprompted pain point</li>
+                  <li>Consistent, spontaneous research finding</li>
                   <li>Comprehension and trust implications</li>
                   <li>UI-solvable within capstone scope</li>
                   <li>Measurable through task testing</li>
@@ -279,7 +274,7 @@ export default function HealthHubCaregiverUxPage() {
               </article>
 
               <div className={styles.notChosen}>
-                <span>Not chosen</span>
+                <span>Future opportunities</span>
                 {scopeChoices.map((choice) => (
                   <article key={choice.title}>
                     <h3>{choice.title}</h3>
@@ -291,17 +286,16 @@ export default function HealthHubCaregiverUxPage() {
 
             <div className={styles.hmw}>
               <span>How might we</span>
-              <p>help caregivers and patients understand lab results without ever leaving the app?</p>
+              <p>help caregivers and patients understand lab results directly within the app?</p>
             </div>
           </section>
 
           <section className={styles.prototype} aria-labelledby="solution-title">
             <header className={styles.sectionHead}>
               <p>The solution</p>
-              <h2 id="solution-title">One tap. Context where the confusion already is.</h2>
+              <h2 id="solution-title">One tap. Clarity at the point of need.</h2>
               <span>
-                Clinical terms are made visibly tappable. The user opens a plain-language
-                explanation without losing the lab-result context or opening an external search.
+                Clinical terms are visibly tappable, opening a plain-language explanation while keeping the user within the lab-result context.
               </span>
             </header>
 
@@ -317,7 +311,7 @@ export default function HealthHubCaregiverUxPage() {
                   />
                 </div>
                 <figcaption className={styles.screenCaption}>
-                  Clinical shorthand such as HbA1c appears on screen without plain-language context, pushing caregivers out to external search.
+                  Clinical shorthand such as HbA1c appears on screen; the research identified an opportunity to bring the explanation into the report.
                 </figcaption>
               </figure>
 
@@ -347,13 +341,13 @@ export default function HealthHubCaregiverUxPage() {
                   />
                 </div>
                 <figcaption className={styles.screenCaption}>
-                  Tapping a term opens a plain-language definition over the report so the user keeps their place and never leaves the app.
+                  Tapping a term opens a plain-language definition over the report, keeping the user in context.
                 </figcaption>
               </figure>
             </div>
 
             <p className={styles.governanceNote}>
-              <strong>Product dependency:</strong> the interaction is simple; the medical content is not.
+              <strong>Product dependency:</strong> a straightforward interaction supported by carefully governed medical content.
               Any production version would need clinical review, content governance, accessible wording
               and a clear boundary between explanation and diagnosis.
             </p>
@@ -362,7 +356,7 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.validation} aria-labelledby="validation-title">
             <header className={styles.sectionHead}>
               <p>Round-one validation</p>
-              <h2 id="validation-title">The concept worked. Discoverability still needed work.</h2>
+              <h2 id="validation-title">The first test showed promise and a clear refinement opportunity.</h2>
             </header>
 
             <div className={styles.validationGrid}>
@@ -381,9 +375,7 @@ export default function HealthHubCaregiverUxPage() {
                 unmoderated Maze test.
               </p>
               <p>
-                The misses were useful. Several participants struggled to find the lab-results path
-                or recognise what was tappable. That points to a discoverability and information-
-                architecture problem to fix in the next iteration, not a reason to add more features.
+                Several participants needed clearer guidance to find lab results and recognise tappable terms. The findings define a focused next step: improve discoverability and information architecture.
               </p>
             </div>
           </section>
@@ -391,28 +383,28 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.learning} aria-labelledby="learning-title">
             <header className={styles.sectionHeadDark}>
               <p>What I learned</p>
-              <h2 id="learning-title">Good product judgement is often subtraction.</h2>
+              <h2 id="learning-title">Good product judgement starts with focus.</h2>
             </header>
             <div className={styles.learningGrid}>
               <article>
                 <span>01</span>
-                <h3>UX cannot fix what is not a UX problem.</h3>
-                <p>Appointment scarcity and infrastructure constraints were real, but outside the interface team’s direct control.</p>
+                <h3>Focus UX where it can make a meaningful difference.</h3>
+                <p>Appointment availability and infrastructure are important opportunities for operations and cross-functional teams.</p>
               </article>
               <article>
                 <span>02</span>
-                <h3>Sample quality beats a bigger headline number.</h3>
+                <h3>Relevant research leads to sharper decisions.</h3>
                 <p>Filtering caregiver-specific findings to the 32 relevant survey respondents materially changed the priorities.</p>
               </article>
               <article>
                 <span>03</span>
                 <h3>Small interventions can carry serious value.</h3>
-                <p>An inline explanation is not a dramatic redesign. That is precisely why it is plausible as an MVP.</p>
+                <p>An inline explanation is a focused interaction with a practical path to an MVP.</p>
               </article>
               <article>
                 <span>04</span>
                 <h3>Discoverability is part of comprehension.</h3>
-                <p>If users cannot find the result or recognise the affordance, good explanatory content never gets a chance to help.</p>
+                <p>Clear navigation and recognisable interaction cues give helpful explanations the best chance to support users.</p>
               </article>
             </div>
           </section>
@@ -420,7 +412,7 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.roadmap} aria-labelledby="roadmap-title">
             <header className={styles.sectionHead}>
               <p>From concept to product</p>
-              <h2 id="roadmap-title">The next work is governance, edge cases and better testing.</h2>
+              <h2 id="roadmap-title">Next steps: content governance, inclusive coverage and deeper testing.</h2>
             </header>
             <div className={styles.roadmapGrid}>
               {roadmap.map((phase) => (
@@ -438,18 +430,16 @@ export default function HealthHubCaregiverUxPage() {
           <section className={styles.outcome} aria-labelledby="outcome-title">
             <div>
               <p>Portfolio context</p>
-              <h2 id="outcome-title">A capstone, not a claim that HealthHub shipped it.</h2>
+              <h2 id="outcome-title">Independent academic concept and tested prototype.</h2>
             </div>
             <div>
               <p>
                 This project is useful in my portfolio because it shows a different kind of design
-                evidence: primary research, problem selection, scope boundaries, prototype logic,
-                first-round usability testing and reflection.
+                evidence: primary research, opportunity selection, scope definition, prototype logic, first-round usability testing and reflection.
               </p>
               <p>
                 It also shows where my established systems background transfers cleanly into product
-                work: deciding what has to stay consistent, what can change, and what the design team
-                should deliberately leave alone.
+                work: deciding what to keep consistent, where to evolve the system, and how to focus design effort.
               </p>
             </div>
           </section>
@@ -470,8 +460,8 @@ export default function HealthHubCaregiverUxPage() {
       </main>
 
       <footer className={styles.cta}>
-        <p>Senior visual systems thinking, now applied to product problems</p>
-        <h2>Clearer problems make better interfaces.</h2>
+        <p>Senior visual systems thinking, now applied to digital products</p>
+        <h2>Clearer understanding makes better interfaces.</h2>
         <a href="mailto:g@doesdesignwork.com?subject=Product%20design%20or%20UX%20opportunity">
           Discuss a role ↗
         </a>
