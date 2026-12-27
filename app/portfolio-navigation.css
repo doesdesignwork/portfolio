@@ -90,3 +90,6 @@ body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria
 .site-page--cv > .brand-header{--paper-bright:#faf9f6;--signal:#5a4fcf;height:var(--brand-header-height,72px)!important;position:sticky!important;top:0;z-index:120;border-bottom:1px solid #252a2e21}
 .site-page--cv > .brand-header nav a[aria-current="page"]{opacity:1}
 @media print{body .site-page.site-page--cv > :is(header.brand-header,aside.tab){display:none!important}}
+
+/* Keep the shared page-index icon button on the canonical UI typeface. */
+.site-page aside.tab button { font-family: var(--brand-font-text, ui-sans-serif) !important; }
