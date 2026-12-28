@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { InteriorHeader } from "@/app/components/interior-header";
-import AutoNoteFilm from "@/app/components/autonote-film";
+import AutoNoteAppMockup from "@/app/components/autonote-app-mockup";
 import styles from "@/app/components/autonote-feature.module.css";
 
 export const metadata: Metadata = {
   title: "AutoNote · Voice-first product concept",
   description: "An independent note-taking app concept exploring voice capture, transcription, organisation, search, visual identity and product storytelling.",
   alternates: { canonical: "/work/autonote/" },
-  openGraph: { type: "article", title: "AutoNote · Voice-first product concept", description: "Independent product concept, brand identity, UI design and motion.", url: "/work/autonote/", images: [{ url: "/autonote/poster.jpg", width: 900, height: 900, alt: "AutoNote concept app presentation" }] },
+  openGraph: { type: "article", title: "AutoNote · Voice-first product concept", description: "Independent product concept, brand identity, UI design and motion.", url: "/work/autonote/", images: [{ url: "/autonote/screens/film-light-home.webp", width: 1170, height: 2430, alt: "AutoNote light interface matching the launch film" }] },
 };
 
 const steps = [
   {title:"Capture the idea",detail:"A prominent recording action supports quick voice input in the moment."},
-  {title:"Turn it into useful text",detail:"A live-transcription concept keeps the spoken thought in view. Notes can be titled and edited."},
-  {title:"Organise and rediscover",detail:"Colour categories, sorting and search make it easier to return to the words you remember."},
+  {title:"Turn it into useful text",detail:"A live-transcription concept keeps the spoken thought in view. Notes can be titled and edited, with sample summaries and checkable action items."},
+  {title:"Organise and rediscover",detail:"Colour categories, tags, pinning, sorting and search make it easier to return to the words you remember."},
 ];
 
 export default function AutoNotePage(){
@@ -32,7 +32,7 @@ export default function AutoNotePage(){
             <p>AutoNote explores how a voice-first interface can make capturing ideas feel natural. The brand and product story connect three simple actions: say it, save it, find it.</p>
             <a href="/autonote/landing-preview.html" className={styles.link}>View the product landing page <span aria-hidden="true">↗</span></a>
           </div>
-          <AutoNoteFilm />
+          <AutoNoteAppMockup />
         </header>
         <section className={styles.decisions} aria-labelledby="autonote-flow">
           <div><p className={styles.eyebrow}>Experience logic</p><h2 id="autonote-flow">One continuous flow.</h2></div>
@@ -48,7 +48,7 @@ export default function AutoNotePage(){
         <section className={styles.landing} aria-labelledby="autonote-activation">
           <p className={styles.eyebrow}>Product storytelling</p>
           <h2 id="autonote-activation">An idea brought into motion.</h2>
-          <p>The landing-page prototype demonstrates the intended experience with a 16-second product story. This is an independent design exploration, not a claim that the app has shipped.</p>
+          <p>The landing-page prototype demonstrates the intended experience with a 24-second product story. This is an independent design exploration, not a claim that the app has shipped.</p>
           <a href="/autonote/landing-preview.html" className={styles.link}>Open AutoNote landing-page prototype <span aria-hidden="true">↗</span></a>
           <Link href="/#autonote-feature" className={styles.link}>Back to selected work <span aria-hidden="true">↗</span></Link>
         </section>

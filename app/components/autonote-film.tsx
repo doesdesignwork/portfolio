@@ -20,7 +20,7 @@ export default function AutoNoteFilm() {
     } else {
       requestedPause.current = false;
       manualStart.current = true;
-      if (!v.src) v.src = "/autonote/fluid-launch.mp4";
+      if (!v.src) v.src = "/autonote/fluid-launch-expanded.mp4";
       void v.play().catch(() => setPlaying(false));
     }
   }
@@ -32,7 +32,7 @@ export default function AutoNoteFilm() {
     function sync() {
       if (!v) return;
       if (visible.current && !document.hidden && !requestedPause.current && (!reduce.matches || manualStart.current)) {
-        if (!v.src) v.src = "/autonote/fluid-launch.mp4";
+        if (!v.src) v.src = "/autonote/fluid-launch-expanded.mp4";
         void v.play().catch(() => setPlaying(false));
       } else v.pause();
     }
@@ -54,8 +54,8 @@ export default function AutoNoteFilm() {
   return (
     <div ref={wrapper} className={styles.film} data-autonote-film data-no-scroll-motion="true">
       <video ref={video} className={styles.video} muted loop playsInline preload="none"
-        poster="/autonote/poster.jpg" width={1080} height={1080}
-        aria-label="AutoNote product concept: voice capture, transcription, editing, organisation and search."
+        poster="/autonote/poster-front.jpg" width={1080} height={1080}
+        aria-label="AutoNote product concept: voice capture, transcription, sample summaries, action items, tags, pinning, organisation and search."
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
       />
       <button className={styles.play} type="button" onClick={toggle}

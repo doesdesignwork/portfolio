@@ -1,0 +1,46 @@
+.mockup{width:100%;min-width:0;margin:0;display:grid;gap:0}
+.stage{display:grid;place-items:center;padding:clamp(24px,3vw,40px) clamp(18px,4vw,54px);background:radial-gradient(ellipse at 50% 25%,var(--brand-paper-bright) 0%,var(--brand-paper) 48%,#e3e1dc 100%);min-width:0}
+.device{position:relative;width:min(100%,310px);padding:6px;box-sizing:border-box;border:1.5px solid #747780;border-radius:13% / 6.1%;background:linear-gradient(108deg,#bfc2c9 0%,#53575e 4%,#1e2024 7%,#121317 91%,#656a72 97%,#afb3bb 100%);box-shadow:inset 0 0 0 1px #c7cad06a,0 0 0 1px #1b1d23,0 22px 34px -19px #14161991,0 7px 13px -7px #1416195e}
+.screen{position:relative;width:100%;aspect-ratio:390/844;background:#090909;border-radius:12% / 5.5%;overflow:hidden;border:0;box-shadow:0 0 0 2px #07080a;isolation:isolate}
+.screen img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:390/844;pointer-events:none;transform:none!important;filter:none!important;max-width:none!important}
+.island{position:absolute;z-index:1;top:1.657%;left:50%;transform:translateX(-50%);width:30.77%;height:4.03%;border-radius:99px;background:#000;box-shadow:0 0 0 .5px #1b1c1d;pointer-events:none}
+.island i{position:absolute;right:10%;top:50%;width:10%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 40% 40%,#14263e,#0a111d 55%,#020304 85%);}
+.homeIndicator{position:absolute;pointer-events:none;bottom:.75%;left:50%;transform:translateX(-50%);width:34%;height:.55%;background:#e8e8e8;border-radius:8px;opacity:.84}
+.volume,.power{position:absolute;width:3px;background:linear-gradient(#2c2f35,#b2b6bf 10%,#686c73 18%,#4c5057 90%,#282c33);border-radius:2px;z-index:1}
+.volume{left:-4px;top:18%;height:10%}.volume::after{content:"";position:absolute;width:3px;height:100%;top:115%;left:0;background:inherit;border-radius:inherit}
+.power{right:-4px;top:25%;height:13%}
+.screenNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--brand-line);min-width:0}
+.screenNav button{margin:0!important;min-height:48px!important;padding:10px 4px!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;color:var(--brand-muted)!important;font-family:var(--brand-font-text)!important;font-size:16px!important;font-weight:500;line-height:1.3!important;cursor:pointer;text-align:center}
+.screenNav button[aria-pressed="true"]{color:var(--brand-signal)!important;border-bottom-color:var(--brand-signal)!important;font-weight:650}
+.screenNav button:focus-visible{outline:2px solid var(--brand-signal);outline-offset:-4px}
+.caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:20px;row-gap:4px;padding-top:14px;color:var(--brand-muted);font-size:16px!important;line-height:1.5!important}
+.caption strong{color:var(--brand-ink);font-weight:650}
+.caption span{font-size:16px!important;line-height:1.5!important}
+@media(max-width:420px){.stage{padding:26px 18px}.device{width:min(100%,278px)}.screenNav button{font-size:16px!important}.caption span{width:100%}}
+/* Resizable native UI canvas, not image hotspots. */
+.device{width:min(100%,390px)}
+.screen :global(.autonote-demo-viewport){width:100%;height:100%;position:absolute;inset:0;overflow:hidden;container-type:inline-size}
+.screen :global(.autonote-demo-ui){width:390px;height:844px;position:relative;transform-origin:top left;color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:left;line-height:normal;letter-spacing:normal;overscroll-behavior:contain}
+.screen :global(.autonote-demo-ui p),.screen :global(.autonote-demo-ui h1){margin:0;padding:0;max-width:none;text-transform:none}
+.screen :global(.autonote-demo-ui button){cursor:pointer;box-sizing:border-box;min-width:0;min-height:0;text-transform:none;text-align:inherit}
+.screen :global(.autonote-demo-ui button:disabled){cursor:default}
+.screen :global(.autonote-demo-ui button:focus-visible),.screen :global(.autonote-demo-ui input:focus-visible),.screen :global(.autonote-demo-ui textarea:focus-visible){outline:2px solid #007aff;outline-offset:2px}
+.screen :global(.autonote-demo-ui div){scrollbar-width:none}
+.screen :global(.autonote-demo-ui .overflow-y-auto){overscroll-behavior-y:contain}
+.island{z-index:30}
+.homeIndicator{z-index:30}
+.caption{display:block}.caption strong{display:block;margin-bottom:5px}.caption span{display:block}
+@media(max-width:420px){.stage{padding:20px 12px}.device{width:min(100%,390px)}}
+.demoHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.demoHeading button{cursor:pointer;background:none;border:0;color:var(--brand-muted);font-size:14px!important;text-decoration:underline;text-underline-offset:3px}
+.screen :global(.autonote-demo-ui textarea){resize:none!important}
+.screen :global(.autonote-demo-ui input:focus){outline:1px solid #007aff;outline-offset:2px}
+
+/* Match the approved launch film phone canvas, 390 × 810. */
+.screen{aspect-ratio:390/810;background:#f1f4f6;border-radius:13.8% / 6.7%}.island{width:32.3%;top:1.15%;height:3.83%}
+/* Transparent product presentation. Metal rim and soft contact shadow remain. */
+.stage{background:transparent;padding:clamp(28px,3vw,42px) clamp(14px,2vw,30px)}
+.device{padding:7px;border:1px solid #5d6269;background:linear-gradient(115deg,#d4d8db 0%,#a4aab1 1.5%,#555b63 4%,#1f2228 8%,#15171c 90%,#575e66 96%,#bfc6cc 99%,#697179 100%);box-shadow:inset 0 0 0 1px #fff6,inset 0 0 0 2px #111318,0 0 0 1px #22252b,0 23px 34px -19px #151b2659,0 6px 12px -7px #1b222a47}
+.device::before{content:"";position:absolute;inset:2px;border-radius:inherit;border-top:1px solid #fff9;border-left:1px solid #c9cfd478;border-right:1px solid #0007;pointer-events:none}
+.island i{box-shadow:inset 0 0 0 .5px #18262d,0 0 0 .5px #111a24;background:radial-gradient(circle at 38% 33%,#31475e 0%,#11263b 17%,#08101b 46%,#020304 72%)}
+.caption{max-width:390px;width:100%;justify-self:center}
+@media(max-width:420px){.stage{padding:26px 14px}.caption{padding-inline:6px}}
