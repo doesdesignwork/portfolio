@@ -383,6 +383,7 @@
 }
 
 .featuredStack {
+  position: relative;
   padding-top: clamp(58px, 8vw, 120px);
   display: grid;
   gap: clamp(74px, 11vw, 170px);

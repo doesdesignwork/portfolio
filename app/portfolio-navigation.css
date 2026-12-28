@@ -93,3 +93,14 @@ body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria
 
 /* Keep the shared page-index icon button on the canonical UI typeface. */
 .site-page aside.tab button { font-family: var(--brand-font-text, ui-sans-serif) !important; }
+
+/* Refined utility navigation: keep the 44px touch targets; use a more restrained text weight. */
+body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria-label="Primary navigation"] a[href] {
+  font-weight: 500 !important;
+  font-size: 16px !important;
+}
+@media(min-width:761px) {
+  body .site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria-label="Primary navigation"] a[href] {
+    font-size: 15px !important;
+  }
+}

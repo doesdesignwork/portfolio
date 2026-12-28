@@ -1,0 +1,69 @@
+.control {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--brand-ink);
+  font-family: var(--brand-font-text);
+  font-size: 16px !important;
+  font-weight: 500;
+  cursor: pointer;
+}
+.control:hover { color: var(--brand-signal); }
+.control:focus-visible { outline: 2px solid var(--brand-signal); outline-offset: 4px; }
+.layer {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  pointer-events: none;
+  z-index: 1;
+}
+.layer img,
+.layer video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  object-position: center;
+  transform: none !important;
+  filter: none !important;
+}
+.enter {
+  animation: crossfade 480ms cubic-bezier(.22,.7,.25,1) both;
+  z-index: 2;
+}
+@keyframes crossfade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+/* Keep the existing evidence label, but give the artworks their own uncropped
+   canvas. The small-screen logo must never sit behind the dark label. */
+.canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  background: #fff;
+}
+:global(.site-page--home) .evidence:global(.project-evidence) {
+  position: relative;
+  display: block;
+  width: fit-content;
+  left: auto;
+  bottom: auto;
+  max-width: 100%;
+  margin: 0;
+  transform: none !important;
+  backdrop-filter: none;
+  padding: 9px 11px;
+}

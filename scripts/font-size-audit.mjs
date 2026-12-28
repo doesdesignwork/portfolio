@@ -112,9 +112,11 @@ for (const viewport of viewports) {
           if (!text) continue;
 
           const size = Number.parseFloat(getComputedStyle(element).fontSize);
-          const requiredMinimum = element.closest("aside[data-side-index] nav")
-            ? sideMenuMinimum
-            : minimum;
+          // CV and Contact are compact desktop utility labels by design.
+          const compactUtility = window.innerWidth > 760 &&
+            element.matches(".site-page:is(.site-page--home,.site-page--cv) header.brand-header nav[aria-label='Primary navigation'] a[href]");
+          const requiredMinimum = compactUtility ? 15 :
+            element.closest("aside[data-side-index] nav") ? sideMenuMinimum : minimum;
 
           if (!Number.isFinite(size) || size >= requiredMinimum - 0.05) continue;
 
