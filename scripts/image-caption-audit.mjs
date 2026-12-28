@@ -108,6 +108,7 @@ for (const viewport of viewports) {
           scroll-behavior: auto !important;
         }
         .site-page img,
+        .site-page video,
         .site-page figure,
         .site-page [data-project-caption] {
           transform: none !important;
@@ -167,11 +168,11 @@ for (const viewport of viewports) {
       );
 
       for (const figure of captionFigures) {
-        const image = figure.querySelector("img");
+        const image = figure.querySelector("img, video");
         const caption = figure.querySelector("figcaption");
 
-        if (!(image instanceof HTMLImageElement) || !(caption instanceof HTMLElement)) {
-          problems.push(`captioned figure missing image or caption: ${label(figure)}`);
+        if (!(image instanceof HTMLImageElement || image instanceof HTMLVideoElement) || !(caption instanceof HTMLElement)) {
+          problems.push(`captioned figure missing image/video or caption: ${label(figure)}`);
           continue;
         }
 
