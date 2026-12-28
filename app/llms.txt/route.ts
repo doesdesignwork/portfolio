@@ -19,6 +19,7 @@ Last updated: ${lastModified}
 - [Portfolio home](${siteUrl}/): Visual portfolio, biography, process and contact details.
 - [Selected work](${siteUrl}/#work): Brand, product-practice, spatial and consumer-design case studies.
 - [HealthHub medical literacy UX capstone](${siteUrl}/work/healthhub-caregiver-ux/): NTU PaCE academic UX/product case study using survey research, interviews, product prioritisation, a Figma prototype and first-round Maze usability testing to explore plain-language explanations for lab results. This is a concept study, not a commissioned or shipped HealthHub feature.
+- [AutoNote voice-first product concept](${siteUrl}/work/autonote/): Independent concept exploring voice capture, transcription, note organisation and search, with a visual identity and animated product story. Not a commissioned or shipped product.
 - Legacy portfolio case-study pages: ${projects.map((project) => `[${project.client}](${siteUrl}/work/${project.slug}/)`).join(", ")}.
 - Services: ${services.map((service) => `[${service.title}](${siteUrl}/services/${service.slug}/)`).join(", ")}.
 - [About Gerard](${siteUrl}/#about): Career background, creative leadership and the transition into UX/product practice.

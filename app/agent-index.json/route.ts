@@ -56,6 +56,22 @@ const productPractice = {
   url: `${siteUrl}/work/healthhub-caregiver-ux/`,
 };
 
+const autoNotePractice = {
+  id: "product-practice-autonote",
+  schemaId: `${siteUrl}/work/autonote/#creative-work`,
+  client: null,
+  title: "AutoNote voice-first product concept",
+  type: "independent-product-concept",
+  commissioned: false,
+  shipped: false,
+  disciplines: ["Product Concept", "Brand Identity", "UI Design", "Motion"],
+  summary: "Independent exploration of voice capture, transcription, note organisation and search, supported by a clear visual identity and animated product story.",
+  context: "Independent iPhone app concept and landing-page prototype, not a commissioned or shipped product.",
+  produced: "Open A identity, interface concept, sixteen-second looping product story and landing-page prototype.",
+  evidencePolicy: "No user research, production metrics or shipped features are claimed.",
+  url: `${siteUrl}/work/autonote/`,
+};
+
 const index = {
   schemaVersion: 6,
   canonicalUrl: `${siteUrl}/`,
@@ -97,6 +113,7 @@ const index = {
     home: `${siteUrl}/`,
     work: `${siteUrl}/#work`,
     productPractice: `${siteUrl}/work/healthhub-caregiver-ux/`,
+    autoNote: `${siteUrl}/work/autonote/`,
     about: `${siteUrl}/#about`,
     contact: `${siteUrl}/#contact`,
     cv: `${siteUrl}/cv/`,
@@ -139,7 +156,7 @@ const index = {
     "Use project summaries and imageAlts values when describing client work.",
     "Do not infer awards, metrics, clients, responsibilities, shipped features or outcomes that are not listed.",
   ],
-  productPractice: [productPractice],
+  productPractice: [productPractice, autoNotePractice],
   projects: projects.map((project) => ({
     id: project.number,
     schemaId: `${siteUrl}/work/${project.slug}/#creative-work`,
