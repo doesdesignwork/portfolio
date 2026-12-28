@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InteriorHeader } from "@/app/components/interior-header";
-import { PortfolioImage } from "@/app/components/portfolio-image";
+import HealthHubDemo from "@/app/components/healthhub-demo";
+import "@/app/healthhub-feature.css";
 import { siteUrl } from "@/lib/site";
 import styles from "./healthhub.module.css";
 
@@ -29,10 +30,10 @@ export const metadata: Metadata = {
       "Research, prioritisation, prototype and Maze validation for an NTU PaCE healthcare UX capstone focused on understanding lab results in context.",
     images: [
       {
-        url: "/assets/healthhub-inline-explanation.webp",
-        width: 267,
-        height: 582,
-        alt: "HealthHub capstone prototype showing an inline plain-language explanation modal for HbA1c",
+        url: "/assets/healthhub-realistic-device-prototype.png",
+        width: 710,
+        height: 1858,
+        alt: "Interactive HealthHub capstone recreation showing a plain-language explanation of HbA1c with fictional demo records",
       },
     ],
   },
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     title: "HealthHub Medical Literacy UX Capstone - Gerard Teo",
     description:
       "Research, prioritisation, prototype and Maze validation for an NTU PaCE healthcare UX capstone focused on understanding lab results in context.",
-    images: ["/assets/healthhub-inline-explanation.webp"],
+    images: ["/assets/healthhub-realistic-device-prototype.png"],
   },
 };
 
@@ -191,6 +192,7 @@ export default function HealthHubCaregiverUxPage() {
                 Health portals provide immediate access to lab results. My capstone explored a focused opportunity to make their clinical terminology easier for caregivers and patients to understand, right within the existing experience.
               </p>
             </div>
+            <a className="healthhub-prototype-jump" href="#solution-title">Try the interactive prototype <span aria-hidden="true">↓</span></a>
 
             <dl className={styles.facts} aria-label="Capstone research scope">
               <div>
@@ -299,51 +301,18 @@ export default function HealthHubCaregiverUxPage() {
               </span>
             </header>
 
-            <div className={styles.screenFlow} role="group" aria-label="Capstone prototype screens showing the existing result, discoverability cue and inline explanation">
-              <figure className={styles.screenStage}>
-                <span className={styles.screenLabel}>01 · Existing result</span>
-                <div className={styles.screenFrame}>
-                  <PortfolioImage
-                    src="/assets/healthhub-existing-result.webp"
-                    alt="Existing HealthHub Lab Report Details screen displaying Hb A1c 5.3 percent with no explanation of the medical term"
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                    capToSource
-                  />
-                </div>
-                <figcaption className={styles.screenCaption}>
-                  Clinical shorthand such as HbA1c appears on screen; the research identified an opportunity to bring the explanation into the report.
-                </figcaption>
-              </figure>
-
-              <figure className={styles.screenStage}>
-                <span className={styles.screenLabel}>02 · Discoverability cue</span>
-                <div className={styles.screenFrame}>
-                  <PortfolioImage
-                    src="/assets/healthhub-report-discoverability.webp"
-                    alt="Capstone prototype of HealthHub Health Reports introducing a Did you know banner and dotted underlined tappable clinical terms"
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                    capToSource
-                  />
-                </div>
-                <figcaption className={styles.screenCaption}>
-                  Dotted underlines and a brief onboarding prompt signal which terms and units can be tapped inside the report list.
-                </figcaption>
-              </figure>
-
-              <figure className={styles.screenStage}>
-                <span className={styles.screenLabel}>03 · Inline explanation</span>
-                <div className={styles.screenFrame}>
-                  <PortfolioImage
-                    src="/assets/healthhub-inline-explanation.webp"
-                    alt="Capstone prototype showing an inline plain-language modal defining HbA1c over the lab report without leaving the app"
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                    capToSource
-                  />
-                </div>
-                <figcaption className={styles.screenCaption}>
-                  Tapping a term opens a plain-language definition over the report, keeping the user in context.
-                </figcaption>
-              </figure>
+            <div className="healthhub-case-demo">
+              <div className="healthhub-case-story">
+                <h3>Experience the design decision.</h3>
+                <p>Compare the original interaction with the improved concept. Search the fictional records or open the lab report, then tap the dotted medical term.</p>
+                <ol>
+                  <li><span>01</span><div><strong>Find the result</strong><p>Search or filter the report list.</p></div></li>
+                  <li><span>02</span><div><strong>Recognise the cue</strong><p>A dotted underline signals an available definition.</p></div></li>
+                  <li><span>03</span><div><strong>Understand in context</strong><p>Close the explanation to resume where you left off.</p></div></li>
+                </ol>
+                <p className="healthhub-case-note">Interactive recreation of the capstone concept. All records are fictional. This is a portfolio demonstration, not the live HealthHub service or a medical assessment.</p>
+              </div>
+              <div className="healthhub-case-device"><HealthHubDemo /></div>
             </div>
 
             <p className={styles.governanceNote}>
