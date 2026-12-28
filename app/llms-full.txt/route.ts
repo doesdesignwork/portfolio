@@ -76,9 +76,9 @@ ${productPractice}
 
 **Disciplines:** Product concept · Brand identity · UI design · Motion
 
-**Design objective:** Explore an intuitive voice-first flow from capture to transcription, organisation and search.
+**Design objective:** Explore an intuitive voice-first flow from capture to transcription, sample summaries, action items, organisation and search.
 
-**Design decisions:** A clear open A identity with an upper triangular fill, a focused interface, and a 16-second animated product story.
+**Design decisions:** A clear open A identity with an upper triangular fill, a focused interface, and a 24-second animated product story and interactive sample-data mockup.
 
 **Evidence:** Independent design exploration and landing-page prototype; not a commissioned or shipped app. No research or performance metrics are claimed.
 

@@ -65,9 +65,9 @@ const autoNotePractice = {
   commissioned: false,
   shipped: false,
   disciplines: ["Product Concept", "Brand Identity", "UI Design", "Motion"],
-  summary: "Independent exploration of voice capture, transcription, note organisation and search, supported by a clear visual identity and animated product story.",
+  summary: "Independent exploration of voice capture, transcription, sample summaries, action items, note organisation and search, supported by a clear visual identity and animated product story.",
   context: "Independent iPhone app concept and landing-page prototype, not a commissioned or shipped product.",
-  produced: "Open A identity, interface concept, sixteen-second looping product story and landing-page prototype.",
+  produced: "Open A identity, interface concept, 24-second looping product story, interactive sample-data mockup and landing-page prototype.",
   evidencePolicy: "No user research, production metrics or shipped features are claimed.",
   url: `${siteUrl}/work/autonote/`,
 };
