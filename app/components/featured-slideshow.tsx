@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import styles from "./featured-slideshow.module.css";
 
-type Slide = { src: string; alt: string; width: number; height: number };
+type Slide = { src: string; alt: string; width: number; height: number; video?: string };
 const HOLD_MS = 3600;
 const Settings = createContext({ playing: false });
 
@@ -45,7 +45,29 @@ export function FeaturedSlideshow({ slides, className, signal, slug }: { slides:
   const [visible, setVisible] = useState(false);
   const [foreground, setForeground] = useState(true);
   const [frames, setFrames] = useState({ current: 0, previous: -1 });
-  const poster = slides[0];
+  const film = useRef<HTMLVideoElement>(null);
+  const [portrait, setPortrait] = useState(false);
+  const entries = useMemo(() => {
+    if (slug !== "sginnovate-brand-identity") return slides;
+    const variant = portrait ? "portrait" : "wide";
+    const construction = {
+      src: `/assets/sginnovate-construction-${variant}-poster.png`,
+      video: `/showreel/sginnovate-logo-construction-${variant}.mp4`,
+      alt: "SGInnovate logo construction from Fibonacci geometry to the original mark",
+      width: portrait ? 720 : 1920, height: portrait ? 900 : 1080,
+    };
+    return [slides[0], construction, ...slides.slice(1)];
+  }, [portrait, slides, slug]);
+  const poster = entries[0];
+  const running = playing && visible && foreground;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const update = () => setPortrait(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const target = media.current;
@@ -59,16 +81,15 @@ export function FeaturedSlideshow({ slides, className, signal, slug }: { slides:
   }, []);
 
   useEffect(() => {
-    if (!playing || !visible || !foreground || slides.length < 2) return;
+    if (!running || entries.length < 2) return;
     let cancelled = false;
-    // Fetch only the next slide once this card has actually been visible for a hold.
-    // Decode off-DOM first; failed/slow requests never replace the current artwork.
     let timer: number | undefined;
+    const activeFilm = film.current;
     const advance = async () => {
-      const next = (frames.current + 1) % slides.length;
+      const next = (frames.current + 1) % entries.length;
       const preload = new window.Image();
       preload.decoding = "async";
-      preload.src = slides[next].src;
+      preload.src = entries[next].src;
       try {
         await preload.decode();
         if (!cancelled) setFrames({ current: next, previous: frames.current });
@@ -76,15 +97,35 @@ export function FeaturedSlideshow({ slides, className, signal, slug }: { slides:
         if (!cancelled) timer = window.setTimeout(advance, HOLD_MS);
       }
     };
-    timer = window.setTimeout(advance, HOLD_MS);
-    return () => { cancelled = true; window.clearTimeout(timer); };
-  }, [frames.current, playing, visible, foreground, slides]);
+    // The silent construction film runs to completion once per slideshow cycle.
+    // It is only mounted when reached, and pauses as soon as the card leaves view.
+    const unavailable = () => { if (!cancelled) timer = window.setTimeout(advance, HOLD_MS); };
+    if (activeFilm && entries[frames.current].video) {
+      activeFilm.addEventListener("ended", advance);
+      activeFilm.addEventListener("error", unavailable);
+      if (activeFilm.ended) void advance();
+      else activeFilm.play().catch(unavailable);
+    } else {
+      timer = window.setTimeout(advance, HOLD_MS);
+    }
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      activeFilm?.removeEventListener("ended", advance);
+      activeFilm?.removeEventListener("error", unavailable);
+      activeFilm?.pause();
+    };
+  }, [frames.current, running, entries]);
 
   const renderLayer = (index: number, active: boolean) => {
-    const slide = slides[index];
+    const slide = entries[index];
     return (
-      <span key={active ? `active-${index}` : `previous-${index}`} aria-hidden="true" className={`${styles.layer} ${active ? styles.enter : ""}`}>
-        <Image src={slide.src} alt="" width={slide.width} height={slide.height} unoptimized loading="eager" decoding="async" draggable={false} />
+      <span key={index} aria-hidden="true" className={`${styles.layer} ${active ? styles.enter : ""}`}>
+        {slide.video ? (
+          <video ref={active ? film : undefined} src={slide.video} poster={slide.src} muted playsInline preload="none" data-feature-construction={active ? "active" : "previous"} />
+        ) : (
+          <Image src={slide.src} alt="" width={slide.width} height={slide.height} unoptimized loading="eager" decoding="async" draggable={false} />
+        )}
       </span>
     );
   };
@@ -94,8 +135,10 @@ export function FeaturedSlideshow({ slides, className, signal, slug }: { slides:
       <span className={styles.canvas}>
       <Image src={poster.src} alt={poster.alt} width={poster.width} height={poster.height}
         sizes="(max-width: 760px) 100vw, 70vw" loading="lazy" unoptimized data-sharp-image="true" />
-      {frames.previous > 0 && renderLayer(frames.previous, false)}
-      {frames.previous >= 0 && renderLayer(frames.current, true)}
+      {[
+        ...(frames.previous > 0 ? [frames.previous] : []),
+        ...(frames.previous >= 0 ? [frames.current] : []),
+      ].map(index => renderLayer(index, index === frames.current))}
       </span>
       {signal && <span className={`project-evidence ${styles.evidence}`}>{signal}</span>}
     </span>

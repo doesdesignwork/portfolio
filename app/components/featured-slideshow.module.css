@@ -27,7 +27,8 @@
   pointer-events: none;
   z-index: 1;
 }
-.layer img {
+.layer img,
+.layer video {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
