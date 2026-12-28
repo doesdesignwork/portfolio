@@ -6,11 +6,11 @@ import styles from "./home.module.css";
 // Keep this query aligned with the portrait stage in home.module.css.
 const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
 const WIDE = {
-  src: "/showreel/from-mark-to-world-v4-ae-process.mp4",
+  src: "/showreel/from-mark-to-world-v5-munch-autonote.mp4",
   poster: "/showreel/poster.jpg",
 };
 const PORTRAIT = {
-  src: "/showreel/from-mark-to-world-mobile-v6-ae-process.mp4",
+  src: "/showreel/from-mark-to-world-mobile-v7-munch-autonote.mp4",
   poster: "/showreel/poster-mobile-v4.jpg",
 };
 
