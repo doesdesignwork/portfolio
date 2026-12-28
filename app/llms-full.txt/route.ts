@@ -70,6 +70,18 @@ Gerard Teo is a Singapore-based Art Director and Senior Brand & Experience Desig
 
 ${productPractice}
 
+## Independent product concept. AutoNote
+
+**Canonical case study:** ${siteUrl}/work/autonote/
+
+**Disciplines:** Product concept · Brand identity · UI design · Motion
+
+**Design objective:** Explore an intuitive voice-first flow from capture to transcription, organisation and search.
+
+**Design decisions:** A clear open A identity with an upper triangular fill, a focused interface, and a 16-second animated product story.
+
+**Evidence:** Independent design exploration and landing-page prototype; not a commissioned or shipped app. No research or performance metrics are claimed.
+
 ${projectCatalogue}
 
 ## Selected brand experience

@@ -27,6 +27,7 @@ const staticUrls = [
     priority: "0.9",
     changefreq: "monthly",
   },
+  { path: "/work/autonote/", priority: "0.8", changefreq: "monthly" },
   ...services.map((service) => ({
     path: `/services/${service.slug}/`,
     priority: "0.8",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
 import ContactEmail from "./ContactEmail";
 import HealthHubDemo from "./components/healthhub-demo";
+import AutoNoteFeature from "./components/autonote-feature";
 import { FeaturedSlideshow, FeaturedSlideshowSettings } from "./components/featured-slideshow";
 import { getImageDimensions } from "./lib/image-dimensions";
 import "./healthhub-feature.css";
@@ -276,6 +277,8 @@ export default function Home() {
                 <p>Academic concept · Interactive recreation · Fictional sample data</p>
               </div>
             </section>
+
+            <AutoNoteFeature />
 
             <ProjectLink
               project={dow}

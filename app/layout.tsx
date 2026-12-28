@@ -269,6 +269,18 @@ const structuredData = {
       inLanguage: "en-SG",
     })),
     productPracticeWork,
+    {
+      "@type": "CreativeWork",
+      "@id": `${siteUrl}/work/autonote/#creative-work`,
+      url: `${siteUrl}/work/autonote/`,
+      name: "AutoNote voice-first product concept",
+      description: "Independent design exploration of voice capture, transcription, organisation and search with visual identity and product storytelling. Not a commissioned or shipped product.",
+      genre: ["Digital Product Concept", "Brand Identity", "UI Design", "Motion"],
+      contributor: { "@id": `${siteUrl}/#person` },
+      isPartOf: { "@id": `${siteUrl}/#profile-page` },
+      dateCreated: "2026",
+      inLanguage: "en-SG",
+    },
   ],
 };
 
