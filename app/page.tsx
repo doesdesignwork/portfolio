@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
 import ContactEmail from "./ContactEmail";
+import HealthHubDemo from "./components/healthhub-demo";
+import "./healthhub-feature.css";
 import { projects, type Project } from "./data/projects";
 import styles from "./home.module.css";
 import "./numberless-layout.css";
@@ -256,65 +258,29 @@ export default function Home() {
               signal="One identity system / multiple applications"
             />
 
-            <Link
-              className="product-study-card"
-              href="/work/healthhub-caregiver-ux/"
-              data-reveal="case-study"
-              data-reveal-delay="1"
-            >
-              <span className="product-study-visual">
-                <span className="product-study-copy">
-                  <span className="product-study-kicker">UX / Product capstone · NTU PaCE 2026</span>
-                  <h3>Make lab results easier to understand.</h3>
-                  <span>
-                    A medical-literacy concept for HealthHub lab results, shaped by 76 survey
-                    responses, 10 interviews and first-round Maze usability testing.
-                  </span>
-                </span>
-                <span className="product-study-showcase">
-                  <span className="product-study-screen" data-no-scroll-motion="true">
-                    <Image
-                      src="/assets/healthhub-inline-explanation.webp"
-                      alt="HealthHub capstone prototype showing an inline plain-language explanation modal for HbA1c over the lab report"
-                      width={267}
-                      height={582}
-                      sizes="240px"
-                      unoptimized
-                      data-sharp-image="true"
-                      data-quality-image="true"
-                      data-source-width={267}
-                      data-source-height={582}
-                    />
-                  </span>
-                  <span className="product-study-flow" aria-hidden="true">
-                    <span className="product-flow-step">
-                      <b>01</b>
-                      <span>Lab result</span>
-                    </span>
-                    <span className="product-flow-step">
-                      <b>02</b>
-                      <span>Clinical term</span>
-                    </span>
-                    <span className="product-flow-step">
-                      <b>03</b>
-                      <span>Tap for plain language</span>
-                    </span>
-                    <span className="product-flow-step">
-                      <b>04</b>
-                      <span>Stay in the app</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-              <span className="product-study-caption">
-                <span>
-                  <strong>HealthHub medical literacy</strong>
-                  <small>Research · Prioritisation · Prototype · Usability testing</small>
-                </span>
-                <span>A focused UI concept designed to support comprehension and confidence.</span>
-                <span aria-hidden="true">↗</span>
-              </span>
-            </Link>
+            <section className="product-study-card healthhub-feature" data-reveal="case-study" data-reveal-delay="1" aria-labelledby="healthhub-feature-title">
+              <div className="healthhub-feature-inner">
+                <div className="healthhub-feature-copy">
+                  <p className="healthhub-feature-overline">UX / Product capstone · NTU PaCE 2026</p>
+                  <h3 id="healthhub-feature-title">Make lab results easier to understand.</h3>
+                  <p>A medical-literacy concept, shaped by 76 survey responses, 10 interviews and first-round Maze usability testing.</p>
+                  <div className="healthhub-feature-intro">
+                    <span>Try it yourself</span>
+                    <p>Read the sample report. Tap HbA1c. See the meaning without losing your place.</p>
+                  </div>
+                  <Link className="healthhub-feature-link" href="/work/healthhub-caregiver-ux/">
+                    Explore the case study <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+                <div className="healthhub-feature-device">
+                  <HealthHubDemo />
+                </div>
+              </div>
+              <div className="healthhub-feature-foot">
+                <div><strong>HealthHub medical literacy</strong><span>Research · Prioritisation · Prototype · Usability testing</span></div>
+                <p>Academic concept · Interactive recreation · Fictional sample data</p>
+              </div>
+            </section>
 
             <ProjectLink
               project={dow}

@@ -61,6 +61,9 @@ jobs:
       - name: Audit product transition proof
         run: node scripts/transition-proof-audit.mjs
 
+      - name: Audit HealthHub interactions
+        run: node scripts/healthhub-interaction-audit.mjs
+
       - name: Audit kinetic heading motion
         run: node scripts/heading-motion-audit.mjs
 
