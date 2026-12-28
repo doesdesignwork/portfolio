@@ -157,6 +157,42 @@ for (const viewport of viewports) {
           }
         }
 
+        // Element boxes may not overlap while nowrap text still paints into
+        // its neighbour. Check actual line fragments of structural labels.
+        const labelSelector = [
+          ".brand-home-manifesto > p:first-child",
+          ".brand-section-head > p",
+          ".brand-home-process > header > p",
+          ".brand-project-story > header > p",
+          ".brand-project-gallery > header > p",
+          ".brand-related-services > p",
+          ".brand-service-intro > h2",
+          ".brand-service-block > h2",
+          ".brand-service-approach > h2",
+        ].join(", ");
+        const textRects = (element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
+        };
+        for (const label of document.querySelectorAll(labelSelector)) {
+          if (!visible(label)) continue;
+          const box = label.getBoundingClientRect();
+          const lines = textRects(label);
+          for (const line of lines) {
+            if (line.left < box.left - tolerance || line.right > box.right + tolerance ||
+                line.right > window.innerWidth + tolerance) {
+              problems.push(`label text escapes allocated column: ${name(label)}`);
+            }
+          }
+          for (const sibling of label.parentElement.children) {
+            if (sibling === label || !sibling.matches("h1,h2,h3,p") || !visible(sibling)) continue;
+            if (lines.some((line) => textRects(sibling).some((other) => overlap(line, other)))) {
+              problems.push(`label text collision: ${name(label)} ↔ ${name(sibling)}`);
+            }
+          }
+        }
+
         for (const row of document.querySelectorAll(".brand-story-fields section")) {
           if (!visible(row)) continue;
           const heading = row.querySelector(":scope > h3");

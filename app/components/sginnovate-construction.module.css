@@ -16,7 +16,7 @@
 .intro p { grid-column:2; margin:0; max-width:65ch; font-size:clamp(17px,1.4vw,21px);line-height:1.6; color:var(--brand-muted); }
 .film { margin:clamp(26px,4vw,55px) 0 0; }
 .animation { display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;object-fit:contain;border:1px solid var(--brand-line); }
-.film figcaption { font-size:16px!important;line-height:1.5!important;max-width:78ch;margin:12px 0 0;color:var(--brand-muted); }
+.film figcaption > p { font-size:16px!important;line-height:1.5!important;max-width:78ch;margin:12px 0 0;color:var(--brand-muted); }
 .notes { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,5vw,60px);gap:clamp(20px,3vw,44px); }
 .notes article { border-top:1px solid var(--brand-line);padding-top:17px;min-width:0; }
 .notes strong { font-size:16px!important;color:var(--brand-signal); }

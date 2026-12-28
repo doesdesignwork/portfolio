@@ -55,8 +55,8 @@ export default function SGInnovateConstruction() {
           aria-label="Silent ten-second animation showing the Fibonacci sequence, golden rectangle and spiral, native line and dot construction, and complete SGInnovate logo"
           data-native-construction={variant}
         />
-        <div className={styles.filmMeta}>
-          <figcaption>Animated reconstruction from the original TFO logo rationale. The final logo uses the original Illustrator artwork, with its proportions and wordmark intact.</figcaption>
+        <figcaption className={styles.filmMeta}>
+          <p>Animated reconstruction from the original TFO logo rationale. The final logo uses the original Illustrator artwork, with its proportions and wordmark intact.</p>
           <button type="button" className={styles.playback} onClick={() => {
             const video = ref.current;
             if (!video) return;
@@ -68,7 +68,7 @@ export default function SGInnovateConstruction() {
             </svg>
             {playing ? "Pause animation" : "Play animation"}
           </button>
-        </div>
+        </figcaption>
       </figure>
       <div className={styles.notes}>
         <article>

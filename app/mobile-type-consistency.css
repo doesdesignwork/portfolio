@@ -42,7 +42,8 @@
 .site-page--service .brand-service-approach > h2 {
   max-width: 100% !important;
   width: fit-content;
-  white-space: nowrap !important;
+  white-space: normal !important;
+  text-wrap: pretty;
   overflow-wrap: normal !important;
   word-break: normal !important;
   hyphens: none !important;
