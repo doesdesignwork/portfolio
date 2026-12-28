@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortfolioImage } from "@/app/components/portfolio-image";
+import SGInnovateConstruction from "@/app/components/sginnovate-construction";
 import { projects } from "@/app/data/projects";
 import { getImageDimensions } from "@/app/lib/image-dimensions";
 import { lastModified, siteUrl } from "@/lib/site";
@@ -341,6 +342,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </section>
             </div>
           </section>
+
+          {project.slug === "sginnovate-brand-identity" && <SGInnovateConstruction />}
 
           {project.images.length > 1 && (
             <section className={`${styles.gallery} brand-project-gallery`} aria-labelledby="work-shown-title">
