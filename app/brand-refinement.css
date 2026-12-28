@@ -20,8 +20,8 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--brand-line);
-  border-bottom: 1px solid var(--brand-line);
+  border-top: 0;
+  border-bottom: 0;
 }
 
 .site-page--home .brand-hero-proof > div {

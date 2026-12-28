@@ -29,6 +29,20 @@
     align-items: end !important;
   }
 
+  /* Match the internal whitespace on both sides of each vertical divider.
+     The outer columns stay flush with the page's aligned edges. */
+  .site-page--home .brand-hero-proof > div {
+    padding-inline: clamp(24px, 2.8vw, 44px) !important;
+  }
+
+  .site-page--home .brand-hero-proof > div:first-child {
+    padding-left: 0 !important;
+  }
+
+  .site-page--home .brand-hero-proof > div:last-child {
+    padding-right: 0 !important;
+  }
+
   .site-page--home .brand-hero-proof > div + div {
     border-top: 0 !important;
     border-left: 1px solid var(--brand-line) !important;
