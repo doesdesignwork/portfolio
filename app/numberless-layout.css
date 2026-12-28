@@ -47,21 +47,29 @@
   grid-row: 1 !important;
 }
 
-/* Intro facts use one separator per boundary, never stacked double rules. */
+/* Intro facts retain internal separators, with no top or bottom frame. */
 .site-page--home [data-intro-panel] {
   border-bottom: 0 !important;
 }
 
 .site-page--home [data-intro-facts] {
   gap: 0 !important;
-  border-top: 1px solid var(--brand-line, rgba(21, 21, 21, 0.18)) !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
 }
 
 .site-page--home [data-intro-facts] > div,
 .site-page--home [data-intro-facts] > div:last-child {
   padding: 18px 0 20px !important;
   border-top: 0 !important;
-  border-bottom: 1px solid var(--brand-line, rgba(21, 21, 21, 0.18)) !important;
+  border-bottom: 0 !important;
+}
+
+/* Stacked facts keep only their interior horizontal rules. */
+@media (max-width: 760px), (min-width: 1181px) {
+  .site-page--home [data-intro-facts] > div:not(:last-child) {
+    border-bottom: 1px solid var(--brand-line, rgba(21, 21, 21, 0.18)) !important;
+  }
 }
 
 /* Capabilities retain their grid but no longer reserve space for indices. */
@@ -143,7 +151,7 @@
 }
 
 /*
- * Three-up intro facts keep one shared top rule and deliberate breathing room
+ * Three-up intro facts keep deliberate breathing room
  * on both sides of every internal divider. Outer edges stay aligned to the
  * page grid, while internal columns use a larger responsive gutter.
  */
