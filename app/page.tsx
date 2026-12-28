@@ -5,6 +5,8 @@ import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
 import ContactEmail from "./ContactEmail";
 import HealthHubDemo from "./components/healthhub-demo";
+import { FeaturedSlideshow, FeaturedSlideshowSettings } from "./components/featured-slideshow";
+import { getImageDimensions } from "./lib/image-dimensions";
 import "./healthhub-feature.css";
 import { projects, type Project } from "./data/projects";
 import styles from "./home.module.css";
@@ -81,13 +83,11 @@ const capabilityGroups = [
 
 function ProjectLink({
   project,
-  priority = false,
   className = "",
   revealIndex = 0,
   signal,
 }: {
   project: Project;
-  priority?: boolean;
   className?: string;
   revealIndex?: number;
   signal?: string;
@@ -100,19 +100,14 @@ function ProjectLink({
       data-reveal-delay={revealIndex}
       data-magnetic="true"
     >
-      <span className={styles.projectMedia}>
-        <Image
-          src={project.images[0]}
-          alt={project.imageAlts[0] ?? project.alt}
-          width={1800}
-          height={1400}
-          sizes="(max-width: 760px) 100vw, 70vw"
-          priority={priority}
-          unoptimized
-          data-sharp-image="true"
-        />
-        {signal && <span className="project-evidence">{signal}</span>}
-      </span>
+      <FeaturedSlideshow
+        slug={project.slug}
+        className={styles.projectMedia}
+        signal={signal}
+        slides={project.images.map((src, index) => ({
+          src, alt: project.imageAlts[index] ?? project.alt, ...getImageDimensions(src),
+        }))}
+      />
       <span className={styles.projectCaption} data-project-caption>
         <span>
           <strong>{project.client}</strong>
@@ -250,9 +245,9 @@ export default function Home() {
           </header>
 
           <div className={styles.featuredStack}>
+            <FeaturedSlideshowSettings>
             <ProjectLink
               project={sgInnovate}
-              priority
               className={styles.featureWide}
               revealIndex={0}
               signal="One identity system / multiple applications"
@@ -294,6 +289,7 @@ export default function Home() {
               revealIndex={3}
               signal="Brand / label / pack form / campaign"
             />
+            </FeaturedSlideshowSettings>
           </div>
         </section>
 
