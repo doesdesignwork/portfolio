@@ -7,8 +7,8 @@ const browser = await chromium.launch({
   ...(process.env.SHOWREEL_CHROME_PATH ? { executablePath: process.env.SHOWREEL_CHROME_PATH } : {}),
   args: ["--autoplay-policy=no-user-gesture-required", "--no-sandbox"],
 });
-const portraitSource = "/showreel/from-mark-to-world-mobile-v5-full-artwork.mp4";
-const wideSource = "/showreel/from-mark-to-world-v3-heritage.mp4";
+const portraitSource = "/showreel/from-mark-to-world-mobile-v6-ae-process.mp4";
+const wideSource = "/showreel/from-mark-to-world-v4-ae-process.mp4";
 const getState = (page) => page.locator("#showreel video").evaluate((v) => {
   const box = v.getBoundingClientRect();
   return {
