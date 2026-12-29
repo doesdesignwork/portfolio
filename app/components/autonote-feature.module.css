@@ -3,7 +3,7 @@
 .film{position:relative;isolation:isolate;aspect-ratio:1;width:100%;min-width:0;overflow:hidden;background:#e9f2f5}
 .video{width:100%;height:100%;display:block;object-fit:contain;aspect-ratio:1}
 .play{position:absolute;bottom:12px;right:12px;border:1px solid #ffffff90;border-radius:50%;background:#122a38d9;color:white;font-size:18px;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;display:grid;place-items:center;cursor:pointer;z-index:2;opacity:0;pointer-events:none}
-.play:focus-visible{opacity:1;pointer-events:auto}
+.play:focus-visible,.play[data-fallback="true"]{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.play[aria-label="Play AutoNote preview"]{opacity:1;pointer-events:auto}}
 .copy{min-width:0;display:grid;gap:22px;align-content:start}
 .mark{width:54px;height:54px;display:block;margin:0}
