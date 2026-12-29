@@ -34,9 +34,17 @@ try {
       Object.defineProperty(HTMLMediaElement.prototype,"autoplay",{...desc,set(val){desc.set.call(this,isFilm(this)&&!allow?false:val)}});
       HTMLMediaElement.prototype.play=function(){if(isFilm(this)&&!allow)return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));return orig.call(this)};
     });
-    await p.goto(base+"/#healthhub-feature",{waitUntil:"domcontentloaded"});
-    const v=p.locator(selector);await v.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    // Exercise actual scrolling after the responsive layout/fonts settle, rather
+    // than racing initial hash navigation and client hydration on slow CI.
+    await p.bringToFront();
+    await p.goto(base,{waitUntil:"load"});
+    await p.evaluate(()=>document.fonts.ready);
+    const v=p.locator(selector);await v.scrollIntoViewIfNeeded();
+    await v.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    await p.waitForFunction(sel=>{const v=document.querySelector(sel),r=v.getBoundingClientRect();return !document.hidden&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0},selector);
+    console.log("Visible playback target",mode,await v.evaluate(v=>({src:v.getAttribute("src"),visible:!document.hidden,canDecode:v.canPlayType('video/mp4; codecs="avc1.64002a"'),rect:v.getBoundingClientRect().toJSON()})));
     const supported=await v.evaluate(v=>v.canPlayType('video/mp4; codecs="avc1.64002a"')!=="");
+    if(process.env.SHOWREEL_CHROME_PATH)assert.equal(supported,true,"Chrome must decode the real H.264 film");
     const btn=p.locator(film+" button");
     if(mode!=="normal"){await p.waitForFunction(sel=>{let v=document.querySelector(sel);return v.paused&&getComputedStyle(v.nextElementSibling).pointerEvents==="auto"},selector);await btn.click()}
     await p.waitForFunction(sel=>document.querySelector(sel).getAttribute("src")==="/healthhub/launch-square.mp4",selector);
