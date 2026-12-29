@@ -1,6 +1,6 @@
 /* HealthHub’s portfolio stage uses the launch film’s sage and forest palette. */
 .site-page--home .healthhub-feature {width:100%;margin-inline:0;padding:0;display:block;}
-.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);--hh-stage:#e2eee5;--hh-heading:#193e34;--hh-copy:#345247;--hh-accent:#15654f;--hh-line:#a9c3b3;background:var(--hh-stage);color:var(--hh-heading);padding:clamp(24px,4vw,60px);align-items:center;}
+.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);--hh-stage:#a5b9ae;--hh-heading:#15392f;--hh-copy:#25463b;--hh-accent:#0b4837;--hh-line:#789486;background:var(--hh-stage);color:var(--hh-heading);padding:clamp(24px,4vw,60px);align-items:center;}
 .healthhub-feature-copy {min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
 .healthhub-feature-overline {font-size:16px;font-weight:650;line-height:1.5;color:var(--hh-accent)!important;margin:0 0 30px;text-transform:uppercase;letter-spacing:.025em;}
 .healthhub-feature-copy h3 {font-family:var(--brand-font-display)!important;font-size:clamp(43px,5.4vw,85px)!important;font-weight:650;letter-spacing:-.04em!important;line-height:1.02!important;color:var(--hh-heading)!important;max-width:13ch;margin:0 0 24px;}
