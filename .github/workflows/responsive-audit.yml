@@ -64,6 +64,12 @@ jobs:
       - name: Audit HealthHub interactions
         run: node scripts/healthhub-interaction-audit.mjs
 
+      - name: Audit HealthHub landing film and links
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$CHROME_PATH"
+          SHOWREEL_CHROME_PATH="$CHROME_PATH" node scripts/healthhub-home-film-audit.mjs
+
       - name: Audit kinetic heading motion
         run: node scripts/heading-motion-audit.mjs
 

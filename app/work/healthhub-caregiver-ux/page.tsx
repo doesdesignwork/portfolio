@@ -192,7 +192,7 @@ export default function HealthHubCaregiverUxPage() {
                 Health portals provide immediate access to lab results. My capstone explored a focused opportunity to make their clinical terminology easier for caregivers and patients to understand, right within the existing experience.
               </p>
             </div>
-            <a className="healthhub-prototype-jump" href="#solution-title">Try the interactive prototype <span aria-hidden="true">↓</span></a>
+            <a className="healthhub-prototype-jump" href="#healthhub-prototype">Try the interactive prototype <span aria-hidden="true">↓</span></a>
 
             <dl className={styles.facts} aria-label="Capstone research scope">
               <div>
@@ -312,7 +312,7 @@ export default function HealthHubCaregiverUxPage() {
                 </ol>
                 <p className="healthhub-case-note">Interactive recreation of the capstone concept. All records are fictional. This is a portfolio demonstration, not the live HealthHub service or a medical assessment.</p>
               </div>
-              <div className="healthhub-case-device"><HealthHubDemo /></div>
+              <div className="healthhub-case-device" id="healthhub-prototype"><HealthHubDemo /></div>
             </div>
 
             <p className={styles.governanceNote}>
@@ -414,7 +414,7 @@ export default function HealthHubCaregiverUxPage() {
           </section>
 
           <nav className={styles.next} aria-label="Next actions">
-            <Link href="/#work">
+            <Link href="/#healthhub-feature">
               <small>Back to portfolio</small>
               <strong>Selected work</strong>
               <span>Brand, product, packaging and experience →</span>

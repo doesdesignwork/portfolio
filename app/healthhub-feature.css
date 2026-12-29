@@ -1,16 +1,16 @@
-/* A portfolio-stage and an interactive app surface; product colours belong only inside the demo. */
+/* A cool, luminous section visually separates the mint film from the warm portfolio page. */
 .site-page--home .healthhub-feature {width:100%;margin-inline:0;padding:0;display:block;}
-.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);background:var(--brand-ink);color:var(--brand-paper-bright);padding:clamp(24px,4vw,60px);align-items:center;}
+.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);--hh-stage:#d6dfe2;--hh-heading:#202b33;--hh-copy:#30414d;--hh-accent:#104e43;--hh-line:#aabfcd;background:var(--hh-stage);color:var(--hh-heading);padding:clamp(24px,4vw,60px);align-items:center;}
 .healthhub-feature-copy {min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
-.healthhub-feature-overline {font-size:16px;font-weight:650;line-height:1.5;color:var(--brand-signal-on-dark)!important;margin:0 0 30px;text-transform:uppercase;letter-spacing:.025em;}
-.healthhub-feature-copy h3 {font-family:var(--brand-font-display)!important;font-size:clamp(43px,5.4vw,85px)!important;font-weight:650;letter-spacing:-.04em!important;line-height:1.02!important;color:var(--brand-paper-bright)!important;max-width:13ch;margin:0 0 24px;}
-.healthhub-feature-copy>p:not(.healthhub-feature-overline) {font-size:clamp(17px,1.5vw,21px);line-height:1.55;margin:0;color:rgba(250,249,246,.78)!important;max-width:38ch;}
-.healthhub-feature-intro {margin-top:clamp(28px,4vw,54px);padding-top:22px;border-top:1px solid rgba(250,249,246,.25);max-width:38ch;}
-.healthhub-feature-intro span {color:var(--brand-signal-on-dark);font-weight:700;font-size:18px;}
-.healthhub-feature-intro p {margin:8px 0 0;line-height:1.55;font-size:18px;color:var(--brand-paper-bright);}
-.healthhub-feature-link {display:inline-flex;align-items:center;gap:16px;min-height:48px;margin:28px 0 0;border-bottom:1px solid var(--brand-signal-on-dark);color:var(--brand-signal-on-dark)!important;font-size:17px;font-weight:650;padding:8px 0;text-decoration:none;transition:gap 180ms ease-out;}
+.healthhub-feature-overline {font-size:16px;font-weight:650;line-height:1.5;color:var(--hh-accent)!important;margin:0 0 30px;text-transform:uppercase;letter-spacing:.025em;}
+.healthhub-feature-copy h3 {font-family:var(--brand-font-display)!important;font-size:clamp(43px,5.4vw,85px)!important;font-weight:650;letter-spacing:-.04em!important;line-height:1.02!important;color:var(--hh-heading)!important;max-width:13ch;margin:0 0 24px;}
+.healthhub-feature-copy>p:not(.healthhub-feature-overline) {font-size:clamp(17px,1.5vw,21px);line-height:1.55;margin:0;color:var(--hh-copy)!important;max-width:38ch;}
+.healthhub-feature-intro {margin-top:clamp(28px,4vw,54px);padding-top:22px;border-top:1px solid var(--hh-line);max-width:38ch;}
+.healthhub-feature-intro span {color:var(--hh-accent);font-weight:700;font-size:18px;}
+.healthhub-feature-intro p {margin:8px 0 0;line-height:1.55;font-size:18px;color:var(--hh-copy);}
+.healthhub-feature-link {display:inline-flex;align-items:center;gap:16px;min-height:48px;margin:28px 0 0;border-bottom:1px solid var(--hh-accent);color:var(--hh-accent)!important;font-size:17px;font-weight:650;padding:8px 0;text-decoration:none;transition:gap 180ms ease-out;}
 .healthhub-feature-link:hover {gap:24px;}
-.healthhub-feature-link:focus-visible {outline:3px solid var(--brand-signal-on-dark)!important;outline-offset:4px;}
+.healthhub-feature-link:focus-visible {outline:3px solid var(--hh-accent)!important;outline-offset:4px;}
 .healthhub-feature-device,.healthhub-case-device {background:#e4ede6;padding:clamp(16px,2.5vw,30px);min-width:0;display:grid;place-items:center;border-radius:2px;}
 .healthhub-feature-foot {display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:18px 0 0;color:var(--brand-ink);}
 .healthhub-feature-foot div {display:grid;gap:5px;min-width:0;}
@@ -30,3 +30,23 @@
 @media(max-width:1000px){.healthhub-feature-inner,.healthhub-case-demo{grid-template-columns:1fr;gap:28px;}.healthhub-feature-copy h3{max-width:15ch}.healthhub-feature-device,.healthhub-case-device{width:100%;padding:clamp(14px,3vw,28px)}.healthhub-feature-foot {flex-direction:column;gap:10px}.healthhub-feature-foot p {text-align:left;max-width:none}.healthhub-case-story h3{max-width:21ch}}
 @media(max-width:480px){.healthhub-feature-inner{padding:22px 12px;gap:22px}.healthhub-feature-copy{padding:0 7px}.healthhub-feature-copy h3{font-size:clamp(36px,10vw,50px)!important}.healthhub-feature-device,.healthhub-case-device{padding:8px}.healthhub-case-demo{padding:14px 0}.healthhub-case-story{padding-inline:6px}.healthhub-feature-link{margin-top:14px}.healthhub-feature-overline{margin-bottom:18px}.healthhub-case-story li {gap:9px;grid-template-columns:32px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.healthhub-feature-link{transition:none;}}
+
+/* The homepage features the native square introduction; the working prototype
+   is confined to its own case-study anchor. */
+.healthhub-feature,.healthhub-case-device#healthhub-prototype{scroll-margin-top:110px}
+.healthhub-feature-inner{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}
+.healthhub-feature-links{display:flex;flex-direction:column;gap:5px;align-items:flex-start;margin-top:22px;max-width:100%}
+.healthhub-feature-links .healthhub-feature-link{margin:0;max-width:100%;gap:12px}
+.healthhub-feature-links .healthhub-feature-link:hover{gap:18px}
+.healthhub-feature-links .healthhub-feature-link-secondary{color:var(--hh-heading)!important;border-bottom-color:var(--hh-line);font-weight:500}
+@media(max-width:1000px){.healthhub-feature-inner{grid-template-columns:1fr}}
+@media(max-width:480px){.healthhub-feature-links{margin-top:14px}}
+@media(min-width:1001px){
+  .healthhub-feature-copy h3{font-size:clamp(43px,4.3vw,66px)!important;max-width:16ch}
+  .healthhub-feature-overline{margin-bottom:22px}
+  .healthhub-feature-intro{margin-top:clamp(22px,2.5vw,36px)}
+  .healthhub-feature-links{margin-top:18px}
+}
+@media(max-width:1000px){
+  .healthhub-feature-inner>[data-healthhub-film]{grid-row:1}
+}
