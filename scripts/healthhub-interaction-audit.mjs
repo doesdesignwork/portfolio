@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const baseUrl=process.env.AUDIT_BASE_URL ?? 'http://127.0.0.1:3000';
 const browser=await chromium.launch({executablePath:process.env.SHOWREEL_CHROME_PATH || undefined,headless:true});
 try {
-for (const route of ['/', '/work/healthhub-caregiver-ux/']){
+for (const route of ['/work/healthhub-caregiver-ux/']){
  for(const width of [320,390,768,1180,1440]){
   const p=await browser.newPage({viewport:{width,height:width<768?844:1000},reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));

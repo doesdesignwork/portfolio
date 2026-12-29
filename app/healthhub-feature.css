@@ -30,3 +30,23 @@
 @media(max-width:1000px){.healthhub-feature-inner,.healthhub-case-demo{grid-template-columns:1fr;gap:28px;}.healthhub-feature-copy h3{max-width:15ch}.healthhub-feature-device,.healthhub-case-device{width:100%;padding:clamp(14px,3vw,28px)}.healthhub-feature-foot {flex-direction:column;gap:10px}.healthhub-feature-foot p {text-align:left;max-width:none}.healthhub-case-story h3{max-width:21ch}}
 @media(max-width:480px){.healthhub-feature-inner{padding:22px 12px;gap:22px}.healthhub-feature-copy{padding:0 7px}.healthhub-feature-copy h3{font-size:clamp(36px,10vw,50px)!important}.healthhub-feature-device,.healthhub-case-device{padding:8px}.healthhub-case-demo{padding:14px 0}.healthhub-case-story{padding-inline:6px}.healthhub-feature-link{margin-top:14px}.healthhub-feature-overline{margin-bottom:18px}.healthhub-case-story li {gap:9px;grid-template-columns:32px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.healthhub-feature-link{transition:none;}}
+
+/* The homepage features the native square introduction; the working prototype
+   is confined to its own case-study anchor. */
+.healthhub-feature,.healthhub-case-device#healthhub-prototype{scroll-margin-top:110px}
+.healthhub-feature-inner{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}
+.healthhub-feature-links{display:flex;flex-direction:column;gap:5px;align-items:flex-start;margin-top:22px;max-width:100%}
+.healthhub-feature-links .healthhub-feature-link{margin:0;max-width:100%;gap:12px}
+.healthhub-feature-links .healthhub-feature-link:hover{gap:18px}
+.healthhub-feature-links .healthhub-feature-link-secondary{color:var(--brand-paper-bright)!important;border-bottom-color:rgba(250,249,246,.45);font-weight:500}
+@media(max-width:1000px){.healthhub-feature-inner{grid-template-columns:1fr}}
+@media(max-width:480px){.healthhub-feature-links{margin-top:14px}}
+@media(min-width:1001px){
+  .healthhub-feature-copy h3{font-size:clamp(43px,4.3vw,66px)!important;max-width:16ch}
+  .healthhub-feature-overline{margin-bottom:22px}
+  .healthhub-feature-intro{margin-top:clamp(22px,2.5vw,36px)}
+  .healthhub-feature-links{margin-top:18px}
+}
+@media(max-width:1000px){
+  .healthhub-feature-inner>[data-healthhub-film]{grid-row:1}
+}
