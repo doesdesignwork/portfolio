@@ -1,6 +1,6 @@
-/* HealthHub’s portfolio stage uses the launch film’s sage and forest palette. */
+/* HealthHub’s warm neutral portfolio stage lets the film retain its own palette. */
 .site-page--home .healthhub-feature {width:100%;margin-inline:0;padding:0;display:block;}
-.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);--hh-stage:#a5b9ae;--hh-heading:#15392f;--hh-copy:#25463b;--hh-accent:#0b4837;--hh-line:#789486;background:var(--hh-stage);color:var(--hh-heading);padding:clamp(24px,4vw,60px);align-items:center;}
+.healthhub-feature-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,5vw,76px);--hh-stage:#faf8f2;--hh-heading:#242925;--hh-copy:#37403a;--hh-accent:#145b43;--hh-line:#d1d4c9;background:var(--hh-stage);color:var(--hh-heading);padding:clamp(24px,4vw,60px);align-items:center;}
 .healthhub-feature-copy {min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
 .healthhub-feature-overline {font-size:16px;font-weight:650;line-height:1.5;color:var(--hh-accent)!important;margin:0 0 30px;text-transform:uppercase;letter-spacing:.025em;}
 .healthhub-feature-copy h3 {font-family:var(--brand-font-display)!important;font-size:clamp(43px,5.4vw,85px)!important;font-weight:650;letter-spacing:-.04em!important;line-height:1.02!important;color:var(--hh-heading)!important;max-width:13ch;margin:0 0 24px;}
@@ -50,3 +50,6 @@
 @media(max-width:1000px){
   .healthhub-feature-inner>[data-healthhub-film]{grid-row:1}
 }
+
+/* Delicate film separation without a heavy frame or tinted overlay. */
+.healthhub-feature-inner>[data-healthhub-film]{box-shadow:0 0 0 1px rgba(37,72,50,.19),0 9px 30px -20px rgba(22,55,38,.27)}
